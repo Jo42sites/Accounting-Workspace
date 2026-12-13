@@ -229,7 +229,7 @@
       items: [
         { page: "dashboard", href: "index.html", icon: "grid", en: "Dashboard", tl: "Dashboard" },
         { page: "financials", href: "financials.html", icon: "chart", en: "Financials", tl: "Financials" },
-        { page: "tools", href: "tools.html", icon: "calculator", en: "Tools", tl: "Tools" },
+        { page: "tools", href: "tools.html?v=ws7", icon: "calculator", en: "Tools", tl: "Tools" },
         { page: "clients", href: "clients.html", icon: "users", en: "Clients", tl: "Clients" },
         { page: "tasks", href: "tasks.html", icon: "checkCircle", en: "Tasks", tl: "Tasks" },
         { page: "workpapers", href: "workpapers.html", icon: "calculator", en: "Workpapers", tl: "Workpapers" },
@@ -298,7 +298,7 @@
       navHTML() +
       "</nav>" +
       '<div class="side-promo"><strong>' + TEAM.L("Stuck on a workpaper?", "Stuck sa workpaper?") + "</strong><p>" + TEAM.L("Open the learning center for step-by-step help.", "Buksan ang learning center para sa step-by-step na tulong.") + '</p><a class="btn btn-gold" href="learn.html">' + TEAM.L("Learn", "Mag-aral") + "</a></div>" +
-      '<div class="side-user"><span class="side-avatar">' + TEAM.esc(TEAM.initials(st.team.name)) + '</span><div style="min-width:0;"><strong>' + TEAM.esc(st.team.name) + "</strong><small>" + TEAM.esc(st.team.role) + '</small></div><a class="side-exit" href="tools.html" aria-label="' + TEAM.L("Tools", "Mga Tool") + '">' + TEAM.icon("calculator", 16) + "</a></div>" +
+      '<div class="side-user"><span class="side-avatar">' + TEAM.esc(TEAM.initials(st.team.name)) + '</span><div style="min-width:0;"><strong>' + TEAM.esc(st.team.name) + "</strong><small>" + TEAM.esc(st.team.role) + '</small></div><a class="side-exit" href="tools.html?v=ws7" aria-label="' + TEAM.L("Tools", "Mga Tool") + '">' + TEAM.icon("calculator", 16) + "</a></div>" +
       "</aside>" +
       '<div class="app-main">' +
       '<header class="app-topbar">' +
