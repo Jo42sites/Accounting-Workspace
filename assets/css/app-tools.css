@@ -253,3 +253,64 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.app-tool-card {
+  width: 100%;
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-tool-card.is-active {
+  border-color: rgba(232, 180, 74, 0.7);
+  background: var(--gold-50);
+  box-shadow: 0 8px 20px rgba(11, 31, 58, 0.06);
+}
+
+.app-calc-panel {
+  margin-top: 12px;
+}
+
+.app-deadline-list {
+  display: grid;
+  gap: 6px;
+}
+
+.app-deadline-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #e7eaf0;
+  border-radius: 9px;
+  background: var(--white);
+}
+
+.app-deadline-date {
+  display: grid;
+  place-items: center;
+  min-width: 58px;
+  height: 34px;
+  border-radius: 7px;
+  background: var(--gold-50);
+  color: var(--gold-700);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.app-deadline-item div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-deadline-item strong {
+  color: var(--navy-900);
+  font-size: 0.78rem;
+}
+
+.app-deadline-item small {
+  color: #6b7a90;
+  font-size: 0.66rem;
+  line-height: 1.3;
+}
