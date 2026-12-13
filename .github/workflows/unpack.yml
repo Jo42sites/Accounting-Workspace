@@ -16,12 +16,15 @@ jobs:
       - name: Unpack archive
         run: |
           set -e
+          if [ ! -f accounting-workspace.zip ]; then
+            echo "No archive to unpack."
+            exit 0
+          fi
           rm -rf /tmp/accounting-workspace
           mkdir -p /tmp/accounting-workspace
-          unzip -q accounting-workspace.zip -d /tmp/accounting-workspace
+          unzip -q accounting-workspace.zip -d /tmp/accounting-workspace -x '.github/workflows/*'
           cp -R /tmp/accounting-workspace/. .
           rm -f accounting-workspace.zip
-          rm -f .github/workflows/unpack.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
