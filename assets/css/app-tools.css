@@ -1,0 +1,255 @@
+/* ==========================================================================
+   TalaPinoy — workspace tools page
+   ========================================================================== */
+
+.app-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.app-tool-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #e7eaf0;
+  border-radius: 12px;
+  background: var(--white);
+  text-decoration: none;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.app-tool-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 180, 74, 0.6);
+  box-shadow: 0 10px 24px rgba(11, 31, 58, 0.07);
+}
+
+.app-tool-card .icon-tile {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  margin: 0;
+  border-radius: 9px;
+}
+
+.app-tool-card .icon-tile svg {
+  width: 17px;
+  height: 17px;
+}
+
+.app-tool-card strong {
+  overflow: hidden;
+  color: var(--navy-900);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-tool-arrow {
+  margin-left: auto;
+  color: var(--coral-600);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.app-quick-panel {
+  overflow: hidden;
+}
+
+.app-quick-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.app-quick-form {
+  display: grid;
+  gap: 10px;
+}
+
+.app-quick-form .field {
+  margin: 0;
+}
+
+.app-quick-form .field > span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--navy-900);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.app-quick-form .input,
+.app-quick-form .select {
+  height: 38px;
+  font-size: 0.84rem;
+}
+
+.app-quick-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.app-quick-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7a90;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.app-quick-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--emerald-500);
+}
+
+.app-quick-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.app-quick-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 11px;
+  border: 1px solid #e7eaf0;
+  border-radius: 10px;
+  background: #faf7f2;
+}
+
+.app-quick-tile span {
+  color: #6b7a90;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-quick-tile strong {
+  color: var(--navy-900);
+  font-size: 1.12rem;
+  letter-spacing: -0.03em;
+}
+
+.app-quick-tile.is-best {
+  border-color: rgba(31, 138, 112, 0.35);
+  background: var(--emerald-50);
+}
+
+.app-quick-tile.is-best strong {
+  color: var(--emerald-600);
+}
+
+.app-quick-bars {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.app-quick-bar {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 8px;
+  color: #6b7a90;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.app-quick-bar > div {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(11, 31, 58, 0.07);
+}
+
+.app-quick-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--emerald-500);
+}
+
+.app-quick-bar i.soft {
+  background: var(--coral-500);
+}
+
+.app-quick-bar strong {
+  color: var(--navy-900);
+  font-size: 0.66rem;
+  text-align: right;
+}
+
+.app-quick-rec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(31, 138, 112, 0.2);
+  border-radius: 9px;
+  background: var(--emerald-50);
+}
+
+.app-quick-rec .icon-tile {
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border-radius: 8px;
+}
+
+.app-quick-rec div {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-quick-rec strong {
+  color: var(--emerald-600);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.app-quick-rec small {
+  color: #6b7a90;
+  font-size: 0.62rem;
+  line-height: 1.3;
+}
+
+#app-quick-expenses-wrap[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1000px) {
+  .app-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .app-quick-body {
+    grid-template-columns: 1fr;
+  }
+
+  .app-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-quick-row {
+    grid-template-columns: 1fr;
+  }
+
+  .app-quick-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
