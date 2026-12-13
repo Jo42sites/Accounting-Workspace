@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — TalaPinoy</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(900px 500px at 85% 10%, rgba(232, 180, 74, .18), transparent 65%),
+        #FAF7F2;
+      color: #142033;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: min(100%, 520px);
+      padding: 40px;
+      border: 1px solid #E7E2D9;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(11, 31, 58, .12);
+      text-align: center;
+    }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      border-radius: 16px;
+      background: #0B1F3A;
+      color: #E8B44A;
+      font-size: 26px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: #0B1F3A;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      letter-spacing: -.03em;
+      line-height: 1.1;
+    }
+    p { color: #5B6B82; line-height: 1.65; font-size: .95rem; }
+    .tagalog { color: #7B889B; font-size: .86rem; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .primary { background: #E8B44A; color: #0B1F3A; }
+    .secondary { border: 1.5px solid #0B1F3A; color: #0B1F3A; }
+    .small { margin-top: 22px; color: #98A2B3; font-size: .72rem; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark">✦</div>
+    <h1>Page not found</h1>
+    <p>This page may have moved, or the link has a typo.</p>
+    <p class="tagalog">Maaaring lumipat ang page na ito, o may mali sa link.</p>
+    <div class="actions">
+      <a class="primary" data-home href="./index.html">Back to home</a>
+      <a class="secondary" data-home href="./resources.html">Browse resources</a>
+    </div>
+    <div class="small">TalaPinoy · Accounting workspace for a global practice</div>
+  </main>
+  <script>
+    (function () {
+      var parts = location.pathname.split("/").filter(Boolean);
+      var base = "/";
+      if (location.hostname.indexOf("github.io") !== -1 && parts.length) {
+        base = "/" + parts[0] + "/";
+      }
+      document.querySelectorAll("[data-home]").forEach(function (a, index) {
+        a.href = base + (index === 0 ? "index.html" : "resources.html");
+      });
+    })();
+  </script>
+</body>
+</html>

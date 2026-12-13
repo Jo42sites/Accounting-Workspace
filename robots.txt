@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+
+Sitemap: https://YOURUSERNAME.github.io/TalaPinoy/sitemap.xml
