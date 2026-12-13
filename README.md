@@ -64,6 +64,7 @@ Reset the demo from **Settings → Data & privacy**. The workspace runs entirely
 | Page | What works |
 | --- | --- |
 | `app/index.html` | Focused dashboard: getting-started actions, key stats, next best actions, priorities, deadline radar, financial snapshot, and quick actions. |
+| `app/tools.html` | In-workspace tools page with a live quick tax check and links to the full calculators. The sidebar stays visible. |
 | `app/financials.html` | Company trial balance, statement of account, balance sheet, income statement, cash flow worksheet, and statement of shareholders' equity. Imports raw `.xlsx`, `.xls`, and `.csv` data, groups accounts, and generates the statements. |
 | `app/clients.html` | Client portfolio with tax profile, assigned senior, next deadline, open tasks, document requests, and client detail. |
 | `app/tasks.html` | Empty task list, filters, checklist templates, step-by-step checklists with hints, due dates, priorities, and submit-for-review. |
@@ -89,6 +90,7 @@ TalaPinoy/
 ├── 404.html
 ├── app/
 │   ├── index.html
+│   ├── tools.html
 │   ├── financials.html
 │   ├── clients.html
 │   ├── tasks.html
@@ -106,6 +108,7 @@ TalaPinoy/
 │   │   ├── product.css     # interactive tools page
 │   │   ├── app.css         # workspace shell
 │   │   ├── app-fit.css     # one-screen workspace content
+│   │   ├── app-tools.css   # in-workspace tools page
 │   │   └── team.css        # team workspace components
 │   ├── js/
 │   │   ├── icons.js        # inline SVG icon set
@@ -120,6 +123,7 @@ TalaPinoy/
 │   │   ├── team-pages-core.js   # dashboard and clients
 │   │   ├── team-pages-work.js   # tasks, workpapers, documents
 │   │   ├── team-pages-team.js   # review, calendar, learn, settings
+│   │   ├── team-pages-tools.js  # in-workspace tools and quick tax check
 │   │   └── team-pages-financials.js # company financial statements
 │   └── img/
 ├── .github/workflows/pages.yml
