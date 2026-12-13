@@ -105,7 +105,6 @@ TalaPinoy/
 │   │   ├── base.css        # design tokens and shared components
 │   │   ├── site.css        # product site
 │   │   ├── desktop-fit.css # one-screen desktop canvas
-│   │   ├── product.css     # interactive tools page
 │   │   ├── app.css         # workspace shell
 │   │   ├── app-fit.css     # one-screen workspace content
 │   │   ├── app-tools.css   # in-workspace tools page
@@ -115,7 +114,6 @@ TalaPinoy/
 │   │   ├── i18n.js         # language engine and persistence
 │   │   ├── site.js         # header, footer, menus, accordions, reveal
 │   │   ├── desktop-fit.js  # one-screen desktop layout
-│   │   ├── quick-tools.js  # quick tax check on the tools page
 │   │   ├── calc.js         # tax, remittance, savings, deadline logic
 │   │   ├── tools.js        # public calculators
 │   │   ├── team-store.js   # team demo state and seed data
