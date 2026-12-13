@@ -3,91 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free accounting tools — TalaPinoy</title>
-  <meta name="description" content="Free bilingual calculators for Filipino freelancers, OFWs, and business owners: tax estimator, padala cost calculator, savings goal planner, and BIR deadline checker.">
-  <meta property="og:title" content="Free accounting tools for a global practice — TalaPinoy">
-  <meta property="og:description" content="Four practical calculators for tax, padala, savings, and BIR deadlines. Free, bilingual, no sign-up.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/og.svg">
+  <title>Tools — TalaPinoy</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://jo42sites.github.io/Accounting-Workspace/app/tools.html">
+  <meta http-equiv="refresh" content="0; url=app/tools.html">
   <meta name="theme-color" content="#0B1F3A">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=ws4">
-  <link rel="stylesheet" href="assets/css/site.css?v=ws4">
-  <link rel="stylesheet" href="assets/css/desktop-fit.css?v=ws4">
-  <link rel="stylesheet" href="assets/css/product.css?v=ws4">
-  <script defer src="assets/js/icons.js?v=ws4"></script>
-  <script defer src="assets/js/i18n.js?v=ws4"></script>
-  <script defer src="assets/js/site.js?v=ws4"></script>
-  <script defer src="assets/js/desktop-fit.js?v=ws4"></script>
-  <script defer src="assets/js/calc.js?v=ws4"></script>
-  <script defer src="assets/js/quick-tools.js?v=ws4"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; background: #faf7f2; color: #0b1f3a; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; }
+    a { color: #d94f3e; font-weight: 700; }
+    p { font-size: 15px; color: #5b6b82; }
+  </style>
 </head>
-<body class="tools-page" data-page="tools" data-root="" data-title-en="Free accounting tools — TalaPinoy" data-title-tl="Libreng accounting tools — TalaPinoy">
-  <a class="skip-link" href="#main" data-en="Skip to content" data-tl="Lumaktaw sa nilalaman">Skip to content</a>
-  <header id="site-header"></header>
-
-  <main id="main" class="tools-live">
-    <div class="tools-head">
-      <h1 data-en="Tools" data-tl="Mga Tool">Tools</h1>
-      <span class="tools-count" data-en="4 calculators" data-tl="4 na calculator">4 calculators</span>
-    </div>
-
-    <div class="tools-grid-live">
-      <a class="tool-live-card" href="tools/tax-estimator.html">
-        <span class="icon-tile blue" data-icon="percent" data-icon-size="22"></span>
-        <strong data-en="Tax estimator" data-tl="Tax estimator">Tax estimator</strong>
-        <span class="tool-open-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="tool-live-card" href="tools/remittance-calculator.html">
-        <span class="icon-tile coral" data-icon="send" data-icon-size="22"></span>
-        <strong data-en="Padala cost" data-tl="Padala cost">Padala cost</strong>
-        <span class="tool-open-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="tool-live-card" href="tools/savings-goal.html">
-        <span class="icon-tile green" data-icon="target" data-icon-size="22"></span>
-        <strong data-en="Savings goal" data-tl="Savings goal">Savings goal</strong>
-        <span class="tool-open-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="tool-live-card" href="tools/deadline-checker.html">
-        <span class="icon-tile" data-icon="calendar" data-icon-size="22"></span>
-        <strong data-en="BIR deadlines" data-tl="BIR deadlines">BIR deadlines</strong>
-        <span class="tool-open-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    <div class="quick-card">
-      <div class="quick-form">
-        <div class="quick-head">
-          <span class="icon-tile gold" data-icon="calculator" data-icon-size="22"></span>
-          <strong data-en="Quick tax check" data-tl="Mabilis na tax check">Quick tax check</strong>
-        </div>
-        <label class="quick-label" for="quick-gross"><span data-en="Gross receipts (PHP)" data-tl="Gross receipts (PHP)">Gross receipts (PHP)</span><input id="quick-gross" type="number" min="0" step="10000" inputmode="numeric" value="1200000"></label>
-        <div class="quick-row">
-          <label class="quick-label" for="quick-method"><span data-en="Deduction" data-tl="Deduction">Deduction</span><select id="quick-method"><option value="osd" data-en="40% OSD" data-tl="40% OSD">40% OSD</option><option value="itemized" data-en="Itemized" data-tl="Itemized">Itemized</option></select></label>
-          <label class="quick-label" for="quick-expenses" id="quick-expenses-wrap" hidden><span data-en="Expenses (PHP)" data-tl="Expenses (PHP)">Expenses (PHP)</span><input id="quick-expenses" type="number" min="0" step="10000" inputmode="numeric" value="240000"></label>
-        </div>
-        <label class="quick-vat"><input id="quick-vat" type="checkbox"><span data-en="VAT-registered" data-tl="VAT-registered">VAT-registered</span></label>
-      </div>
-
-      <div class="quick-result-panel">
-        <div class="quick-results">
-          <div class="quick-result" id="quick-eight-box"><span data-en="8% flat" data-tl="8% flat">8% flat</span><strong id="quick-eight">₱76,000</strong></div>
-          <div class="quick-result" id="quick-grad-box"><span data-en="Graduated" data-tl="Graduated">Graduated</span><strong id="quick-grad">₱122,500</strong></div>
-          <div class="quick-result"><span data-en="Difference" data-tl="Difference">Difference</span><strong id="quick-diff">₱46,500</strong></div>
-        </div>
-        <div class="quick-chart" aria-hidden="true">
-          <div class="quick-bar"><span>8%</span><div><i id="quick-bar-eight" style="width:62%"></i></div><strong id="quick-bar-eight-label">76K</strong></div>
-          <div class="quick-bar"><span>Grad</span><div><i class="soft" id="quick-bar-grad" style="width:100%"></i></div><strong id="quick-bar-grad-label">122K</strong></div>
-        </div>
-        <div class="quick-recommend"><span class="icon-tile green" data-icon="checkCircle" data-icon-size="18"></span><div><strong id="quick-verdict">8% option is lower</strong><span data-en="Estimate only. Not tax advice." data-tl="Estimate lang. Hindi tax advice.">Estimate only. Not tax advice.</span></div></div>
-        <a class="btn btn-gold btn-block" href="tools/tax-estimator.html" data-en="Open the full calculator" data-tl="Buksan ang full calculator">Open the full calculator</a>
-      </div>
-    </div>
+<body>
+  <main>
+    <p>Opening the workspace tools…</p>
+    <p><a href="app/tools.html">Continue to the tools</a></p>
   </main>
-
-  <footer id="site-footer"></footer>
+  <script>location.replace("app/tools.html");</script>
 </body>
 </html>
