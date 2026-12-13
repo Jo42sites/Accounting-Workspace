@@ -2,6 +2,12 @@
 
 **Accounting workspace for accountants worldwide — a bilingual site and a practical team workspace.**
 
+> **Live site:** [https://jo42sites.github.io/Accounting-Workspace/](https://jo42sites.github.io/Accounting-Workspace/)
+>
+> **Open the workspace:** [https://jo42sites.github.io/Accounting-Workspace/app/index.html](https://jo42sites.github.io/Accounting-Workspace/app/index.html)
+>
+> **Repository:** [https://github.com/Jo42sites/Accounting-Workspace](https://github.com/Jo42sites/Accounting-Workspace)
+
 TalaPinoy is a static, no-build web app built in the Philippines for accountants, bookkeepers, and small firms everywhere. It combines a public site with a personal and team workspace for client work, tasks, workpapers, documents, review, deadlines, and learning.
 
 - **Bilingual:** English and Filipino, switchable from every page.
@@ -234,7 +240,14 @@ Update `assets/js/calc.js` and `assets/js/resources-data.js` when rules change. 
 
 ## Deploy to GitHub Pages
 
-This folder is self-contained. Push it as its own repository:
+This repository is already deployed:
+
+- **Live site:** [https://jo42sites.github.io/Accounting-Workspace/](https://jo42sites.github.io/Accounting-Workspace/)
+- **Repository:** [https://github.com/Jo42sites/Accounting-Workspace](https://github.com/Jo42sites/Accounting-Workspace)
+- **Source:** `main`
+- **Workflow:** `.github/workflows/pages.yml`
+
+To deploy another copy, push this folder as its own repository:
 
 ```bash
 cd "TalaPinoy"
@@ -242,7 +255,7 @@ git init
 git add .
 git commit -m "Build TalaPinoy accounting site and team workspace"
 git branch -M main
-git remote add origin https://github.com/YOURUSERNAME/TalaPinoy.git
+git remote add origin https://github.com/YOURUSERNAME/Accounting-Workspace.git
 git push -u origin main
 ```
 
@@ -252,7 +265,7 @@ Then on GitHub:
 2. Set **Source** to **GitHub Actions**.
 3. The included workflow deploys the repository root on every push to `main`.
 
-Because all links are relative, the site works under `https://YOURUSERNAME.github.io/TalaPinoy/` without a build step.
+Because all links are relative, the site works under `https://YOURUSERNAME.github.io/Accounting-Workspace/` without a build step.
 
 After choosing your URL:
 

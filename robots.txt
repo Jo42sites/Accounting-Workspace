@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /app/
 
-Sitemap: https://YOURUSERNAME.github.io/TalaPinoy/sitemap.xml
+Sitemap: https://jo42sites.github.io/Accounting-Workspace/sitemap.xml

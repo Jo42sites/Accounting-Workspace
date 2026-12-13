@@ -1,0 +1,1114 @@
+/* ==========================================================================
+   TalaPinoy — desktop single-view layout
+   --------------------------------------------------------------------------
+   Loaded on the marketing site and the workspace. When JavaScript marks the
+   page as fit-desktop, the page becomes a compact, single-screen canvas:
+   slim chrome, a two-column panel mosaic, denser type, and a soft starfield.
+   ========================================================================== */
+
+html.fit-desktop {
+  --header-h: 54px;
+  --fit-pad: 14px;
+  --fit-gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Canvas
+   -------------------------------------------------------------------------- */
+
+html.fit-desktop body {
+  min-height: 0;
+  background:
+    radial-gradient(900px 520px at 6% -12%, rgba(232, 180, 74, 0.22), transparent 62%),
+    radial-gradient(860px 520px at 102% -4%, rgba(63, 140, 201, 0.16), transparent 58%),
+    radial-gradient(1000px 620px at 50% 116%, rgba(11, 31, 58, 0.08), transparent 62%),
+    linear-gradient(180deg, #fbf8f1 0%, #f5efe4 58%, #fbf8f1 100%);
+  background-attachment: fixed;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+html.fit-desktop body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(11, 31, 58, 0.085) 1px, transparent 1.2px),
+    radial-gradient(rgba(232, 180, 74, 0.16) 1px, transparent 1.2px);
+  background-size: 26px 26px, 52px 52px;
+  background-position: 0 0, 13px 13px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.65) 48%, transparent 86%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.65) 48%, transparent 86%);
+}
+
+html.fit-desktop .site-header {
+  height: var(--header-h);
+  background: rgba(250, 247, 242, 0.82);
+  border-bottom: 1px solid rgba(11, 31, 58, 0.07);
+  box-shadow: 0 4px 18px rgba(11, 31, 58, 0.035);
+}
+
+html.fit-desktop .site-header.scrolled {
+  background: rgba(250, 247, 242, 0.94);
+  box-shadow: 0 8px 22px rgba(11, 31, 58, 0.06);
+}
+
+html.fit-desktop .header-inner {
+  gap: 12px;
+}
+
+html.fit-desktop .site-header .brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+html.fit-desktop .site-header .brand-mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+html.fit-desktop .site-header .brand-name {
+  font-size: 1.18rem;
+}
+
+html.fit-desktop .nav-link {
+  padding: 6px 8px;
+  font-size: 0.72rem;
+}
+
+html.fit-desktop .site-nav {
+  gap: 2px;
+}
+
+html.fit-desktop .header-actions {
+  gap: 6px;
+}
+
+html.fit-desktop .currency-select {
+  height: 32px;
+  padding: 0 8px;
+  font-size: 0.68rem;
+}
+
+html.fit-desktop .lang-switch {
+  padding: 2px;
+}
+
+html.fit-desktop .lang-switch button {
+  min-width: 29px;
+  height: 26px;
+  font-size: 0.62rem;
+}
+
+html.fit-desktop .header-login {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 0.7rem;
+}
+
+/* --------------------------------------------------------------------------
+   Main canvas and panels
+   -------------------------------------------------------------------------- */
+
+html.fit-desktop main {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 28px, 1540px);
+  margin: 10px auto 0;
+  padding: 0;
+}
+
+html.fit-desktop main > section,
+html.fit-desktop .fit-mosaic > section {
+  position: relative;
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid rgba(11, 31, 58, 0.075);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.045);
+  overflow: hidden;
+}
+
+html.fit-desktop main > section + section {
+  margin-top: var(--fit-gap);
+}
+
+html.fit-desktop .fit-mosaic {
+  columns: 2;
+  column-gap: var(--fit-gap);
+  margin-top: var(--fit-gap);
+}
+
+html.fit-desktop .fit-mosaic.fit-cols-3 {
+  columns: 3;
+}
+
+html.fit-desktop .fit-mosaic > section {
+  display: block;
+  width: auto;
+  margin: 0 0 var(--fit-gap);
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  vertical-align: top;
+}
+
+html.fit-desktop .fit-mosaic > section:last-child {
+  margin-bottom: 0;
+}
+
+html.fit-desktop main > .page-hero,
+html.fit-desktop .fit-mosaic > .page-hero {
+  background:
+    radial-gradient(640px 300px at 92% -10%, rgba(232, 180, 74, 0.26), transparent 66%),
+    radial-gradient(520px 280px at 2% 120%, rgba(63, 140, 201, 0.12), transparent 68%),
+    rgba(255, 253, 248, 0.96);
+  border-color: rgba(232, 180, 74, 0.24);
+}
+
+html.fit-desktop main > .page-hero::after,
+html.fit-desktop .fit-mosaic > .page-hero::after {
+  content: "";
+  position: absolute;
+  right: -26px;
+  top: -34px;
+  width: 190px;
+  height: 190px;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(232, 180, 74, 0.22), transparent 58%);
+  border-radius: 50%;
+}
+
+html.fit-desktop main > .section-cream,
+html.fit-desktop .fit-mosaic > .section-cream {
+  background:
+    linear-gradient(180deg, rgba(253, 248, 236, 0.92), rgba(250, 244, 232, 0.92));
+  border-color: rgba(210, 154, 43, 0.16);
+}
+
+html.fit-desktop main > .section-navy,
+html.fit-desktop .fit-mosaic > .section-navy {
+  background:
+    radial-gradient(520px 260px at 92% 0%, rgba(232, 180, 74, 0.16), transparent 66%),
+    var(--navy-950);
+  border-color: rgba(11, 31, 58, 0.22);
+  color: rgba(255, 255, 255, 0.76);
+}
+
+html.fit-desktop main > .section-sm,
+html.fit-desktop .fit-mosaic > .section-sm {
+  padding: 14px 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Rhythm and type
+   -------------------------------------------------------------------------- */
+
+html.fit-desktop h1 {
+  font-size: clamp(1.85rem, 2.35vw, 2.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 7px;
+}
+
+html.fit-desktop h2 {
+  font-size: clamp(1.08rem, 1.45vw, 1.38rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+
+html.fit-desktop h3 {
+  font-size: 0.92rem;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+html.fit-desktop h4 {
+  font-size: 0.78rem;
+  margin-bottom: 5px;
+}
+
+html.fit-desktop p,
+html.fit-desktop .lede,
+html.fit-desktop .section-head p {
+  font-size: 0.76rem;
+  line-height: 1.48;
+  margin-bottom: 7px;
+  max-width: none;
+}
+
+html.fit-desktop .page-hero h1 {
+  max-width: 920px;
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+}
+
+html.fit-desktop .page-hero p {
+  max-width: 88ch;
+  font-size: 0.78rem;
+}
+
+html.fit-desktop .eyebrow {
+  margin-bottom: 5px;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+}
+
+/* A one-screen page cannot rely on scroll-triggered reveals. Show every
+   panel immediately so nothing stays hidden below the fold. */
+html.fit-desktop .reveal,
+html.fit-desktop .reveal.is-visible {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+html.fit-desktop .eyebrow::before {
+  width: 16px;
+}
+
+html.fit-desktop .section-head {
+  max-width: none;
+  margin-bottom: 10px;
+}
+
+html.fit-desktop .section-head.center {
+  margin-inline: 0;
+  text-align: left;
+}
+
+html.fit-desktop .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+html.fit-desktop .page-hero {
+  padding: 18px 22px;
+}
+
+html.fit-desktop .page-hero .breadcrumb {
+  margin-bottom: 7px;
+  font-size: 0.64rem;
+}
+
+html.fit-desktop .page-hero .hero-actions {
+  margin-top: 10px;
+}
+
+html.fit-desktop .hero-actions .btn,
+html.fit-desktop .btn {
+  min-height: 32px;
+  padding: 0 13px;
+  font-size: 0.72rem;
+}
+
+html.fit-desktop .btn-sm {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 0.66rem;
+}
+
+html.fit-desktop .text-link {
+  font-size: 0.7rem;
+}
+
+/* --------------------------------------------------------------------------
+   Grids and cards
+   -------------------------------------------------------------------------- */
+
+html.fit-desktop .explore-grid,
+html.fit-desktop .service-grid,
+html.fit-desktop .pricing-grid,
+html.fit-desktop .tool-grid,
+html.fit-desktop .resource-grid,
+html.fit-desktop .testimonial-grid {
+  gap: 10px;
+}
+
+html.fit-desktop .explore-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html.fit-desktop .help-grid,
+html.fit-desktop .values-grid,
+html.fit-desktop .team-grid,
+html.fit-desktop .grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+html.fit-desktop .grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+html.fit-desktop .grid-2 {
+  gap: 10px;
+}
+
+html.fit-desktop .tool-card,
+html.fit-desktop .service-card,
+html.fit-desktop .help-card,
+html.fit-desktop .value-card,
+html.fit-desktop .team-card,
+html.fit-desktop .resource-card,
+html.fit-desktop .step-card,
+html.fit-desktop .testimonial-card,
+html.fit-desktop .card-pad {
+  padding: 11px 12px;
+  border-radius: 12px;
+}
+
+html.fit-desktop .tool-num {
+  font-size: 0.58rem;
+}
+
+html.fit-desktop .tool-card h3 {
+  font-size: 0.92rem;
+}
+
+html.fit-desktop .tool-card p,
+html.fit-desktop .service-card p,
+html.fit-desktop .help-card p,
+html.fit-desktop .value-card p,
+html.fit-desktop .resource-card p,
+html.fit-desktop .step-card p {
+  font-size: 0.7rem;
+  line-height: 1.42;
+}
+
+html.fit-desktop .tool-open,
+html.fit-desktop .text-link {
+  font-size: 0.66rem;
+  margin-top: 6px;
+}
+
+html.fit-desktop .icon-tile {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 7px;
+  border-radius: 9px;
+}
+
+html.fit-desktop .icon-tile svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.fit-desktop .team-avatar {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 5px;
+  font-size: 0.62rem;
+}
+
+html.fit-desktop .team-card small {
+  font-size: 0.62rem;
+  line-height: 1.3;
+}
+
+html.fit-desktop .stat-value {
+  font-size: 1rem;
+}
+
+html.fit-desktop .small {
+  font-size: 0.66rem;
+}
+
+html.fit-desktop .alert {
+  padding: 8px 10px;
+  margin-top: 8px;
+  gap: 8px;
+  font-size: 0.66rem;
+}
+
+/* --------------------------------------------------------------------------
+   Page-specific layouts
+   -------------------------------------------------------------------------- */
+
+html.fit-desktop .about-grid {
+  grid-template-columns: 1fr 0.52fr;
+  gap: 16px;
+  align-items: center;
+}
+
+html.fit-desktop .about-visual {
+  min-height: 0;
+}
+
+html.fit-desktop .about-visual .big-star {
+  width: 54px;
+  height: 54px;
+  opacity: 0.16;
+}
+
+html.fit-desktop .about-visual .quote-card {
+  padding: 10px 12px;
+}
+
+html.fit-desktop .about-visual .quote-card p {
+  font-size: 0.72rem;
+}
+
+html.fit-desktop .detail-grid {
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 16px;
+  align-items: start;
+}
+
+html.fit-desktop .detail-block {
+  margin-top: 12px;
+}
+
+html.fit-desktop .detail-block h2 {
+  margin-bottom: 5px;
+}
+
+html.fit-desktop .detail-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
+  margin: 0;
+}
+
+html.fit-desktop .detail-list li {
+  padding: 3px 0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+html.fit-desktop .detail-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+html.fit-desktop .detail-steps li {
+  padding: 8px 10px 8px 30px;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+html.fit-desktop .detail-steps li::before {
+  width: 20px;
+  height: 20px;
+  font-size: 0.58rem;
+  left: 6px;
+  top: 8px;
+}
+
+html.fit-desktop .detail-card {
+  padding: 12px;
+  border-radius: 12px;
+}
+
+html.fit-desktop .detail-price strong {
+  font-size: 1.2rem;
+}
+
+html.fit-desktop .detail-faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+html.fit-desktop .accordion-trigger {
+  padding: 7px 9px;
+  font-size: 0.68rem;
+}
+
+html.fit-desktop .accordion-panel p {
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+html.fit-desktop .accordion-item + .accordion-item {
+  margin-top: 6px;
+}
+
+html.fit-desktop .article-layout {
+  display: block;
+}
+
+html.fit-desktop .article-toc {
+  display: none;
+}
+
+html.fit-desktop .prose {
+  max-width: none;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  column-count: 3;
+  column-gap: 26px;
+  column-rule: 1px solid rgba(11, 31, 58, 0.08);
+}
+
+html.fit-desktop .prose h2 {
+  margin-top: 0.9em;
+  margin-bottom: 0.3em;
+  font-size: 1rem;
+  break-after: avoid;
+}
+
+html.fit-desktop .prose h3 {
+  margin-top: 0.8em;
+  font-size: 0.82rem;
+  break-after: avoid;
+}
+
+html.fit-desktop .prose p,
+html.fit-desktop .prose li {
+  margin-bottom: 0.6em;
+}
+
+html.fit-desktop .prose .article-table {
+  width: 100%;
+  margin: 0.7em 0;
+  font-size: 0.6rem;
+}
+
+html.fit-desktop .prose .article-table th,
+html.fit-desktop .prose .article-table td {
+  padding: 4px 5px;
+}
+
+html.fit-desktop .prose blockquote {
+  margin: 0.7em 0;
+  padding: 8px 10px;
+  font-size: 0.68rem;
+}
+
+html.fit-desktop .faq-layout {
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 16px;
+}
+
+html.fit-desktop .faq-aside {
+  position: static;
+}
+
+html.fit-desktop .faq-categories a {
+  padding: 4px 8px;
+  font-size: 0.66rem;
+}
+
+html.fit-desktop .pricing-grid {
+  align-items: stretch;
+}
+
+html.fit-desktop .price-card {
+  padding: 12px;
+  border-radius: 12px;
+}
+
+html.fit-desktop .price-card h3 {
+  font-size: 0.95rem;
+}
+
+html.fit-desktop .price-amount {
+  font-size: 1.45rem;
+}
+
+html.fit-desktop .price-list li {
+  padding: 2px 0;
+  font-size: 0.66rem;
+}
+
+html.fit-desktop .compare-table {
+  font-size: 0.64rem;
+}
+
+html.fit-desktop .compare-table th,
+html.fit-desktop .compare-table td {
+  padding: 5px 7px;
+}
+
+html.fit-desktop .page-hero-grid {
+  gap: 18px;
+}
+
+html.fit-desktop .page-hero-card {
+  padding: 12px;
+  border-radius: 12px;
+}
+
+html.fit-desktop .page-hero-card .stat-row {
+  padding: 4px 0;
+  font-size: 0.66rem;
+}
+
+html.fit-desktop .split {
+  gap: 18px;
+}
+
+html.fit-desktop .feature-list li {
+  padding: 2px 0;
+  font-size: 0.7rem;
+}
+
+html.fit-desktop .steps {
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Slim footer
+   -------------------------------------------------------------------------- */
+
+html.fit-desktop .site-footer {
+  padding: 10px 0 9px;
+  margin-top: 12px;
+}
+
+html.fit-desktop .site-footer::before {
+  opacity: 0.22;
+}
+
+html.fit-desktop .footer-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html.fit-desktop .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+html.fit-desktop .footer-brand .brand {
+  margin: 0;
+}
+
+html.fit-desktop .footer-brand .brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+html.fit-desktop .footer-brand .brand-name {
+  font-size: 1rem;
+}
+
+html.fit-desktop .footer-brand p {
+  max-width: none;
+  margin: 0;
+  font-size: 0.66rem;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+html.fit-desktop .footer-bottom {
+  padding-top: 6px;
+  gap: 12px;
+  font-size: 0.6rem;
+}
+
+html.fit-desktop .footer-bottom-links {
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive guard: the canvas needs width to keep two readable columns
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  html.fit-desktop .fit-mosaic {
+    columns: 2;
+  }
+
+  html.fit-desktop .fit-mosaic.fit-cols-3 {
+    columns: 3;
+  }
+
+  html.fit-desktop .prose {
+    column-count: 3;
+  }
+
+  html.fit-desktop .explore-grid,
+  html.fit-desktop .service-grid,
+  html.fit-desktop .pricing-grid,
+  html.fit-desktop .tool-grid,
+  html.fit-desktop .resource-grid,
+  html.fit-desktop .testimonial-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html.fit-desktop .help-grid,
+  html.fit-desktop .values-grid,
+  html.fit-desktop .team-grid,
+  html.fit-desktop .grid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html.fit-desktop .detail-list,
+  html.fit-desktop .detail-faq {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Dense index pages
+   -------------------------------------------------------------------------- */
+
+html.fit-desktop body[data-page="workspace"] .service-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+html.fit-desktop body[data-page="workspace"] .service-card {
+  padding: 9px 10px;
+}
+
+html.fit-desktop body[data-page="workspace"] .service-card h3 {
+  font-size: 0.78rem;
+}
+
+html.fit-desktop body[data-page="workspace"] .service-card p {
+  font-size: 0.64rem;
+  line-height: 1.35;
+}
+
+html.fit-desktop #glossary-app {
+  max-width: none !important;
+}
+
+html.fit-desktop .glossary-search {
+  margin-bottom: 10px;
+}
+
+html.fit-desktop .glossary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+html.fit-desktop .glossary-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+html.fit-desktop .glossary-item h3 {
+  font-size: 0.74rem;
+  margin-bottom: 2px;
+}
+
+html.fit-desktop .glossary-item p {
+  font-size: 0.64rem;
+  line-height: 1.36;
+}
+
+@media (min-width: 1300px) {
+  html.fit-desktop .prose {
+    column-count: 4;
+    column-gap: 20px;
+    font-size: 0.68rem;
+    line-height: 1.42;
+  }
+}
+
+@media (max-width: 1299px) {
+  html.fit-desktop body[data-page="workspace"] .service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html.fit-desktop .glossary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  html.fit-desktop body[data-page="workspace"] .service-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  html.fit-desktop .glossary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Legal pages carry long, reference-style text. Pack it tighter so the whole
+   policy still reads as one canvas on a desktop. */
+html.fit-desktop body[data-page="legal"] .prose,
+html.fit-desktop body[data-page="privacy"] .prose,
+html.fit-desktop body[data-page="terms"] .prose,
+html.fit-desktop body[data-page="disclaimers"] .prose {
+  font-size: 0.64rem;
+  line-height: 1.36;
+}
+
+html.fit-desktop body[data-page="legal"] .prose p,
+html.fit-desktop body[data-page="legal"] .prose li,
+html.fit-desktop body[data-page="privacy"] .prose p,
+html.fit-desktop body[data-page="privacy"] .prose li,
+html.fit-desktop body[data-page="terms"] .prose p,
+html.fit-desktop body[data-page="terms"] .prose li,
+html.fit-desktop body[data-page="disclaimers"] .prose p,
+html.fit-desktop body[data-page="disclaimers"] .prose li {
+  margin-bottom: 0.42em;
+}
+
+html.fit-desktop body[data-page="legal"] .prose h2,
+html.fit-desktop body[data-page="privacy"] .prose h2,
+html.fit-desktop body[data-page="terms"] .prose h2,
+html.fit-desktop body[data-page="disclaimers"] .prose h2 {
+  margin-top: 0.55em;
+  margin-bottom: 0.22em;
+  font-size: 0.9rem;
+}
+
+html.fit-desktop body[data-page="legal"] .prose h3,
+html.fit-desktop body[data-page="privacy"] .prose h3,
+html.fit-desktop body[data-page="terms"] .prose h3,
+html.fit-desktop body[data-page="disclaimers"] .prose h3 {
+  margin-top: 0.5em;
+  margin-bottom: 0.18em;
+  font-size: 0.76rem;
+}
+
+@media (min-width: 1300px) {
+  html.fit-desktop body[data-page="legal"] .prose,
+  html.fit-desktop body[data-page="privacy"] .prose,
+  html.fit-desktop body[data-page="terms"] .prose,
+  html.fit-desktop body[data-page="disclaimers"] .prose {
+    column-count: 5;
+    column-gap: 18px;
+  }
+}
+
+/* Legal documents use their own shell, not .prose. Turn the policy into a
+   compact five-column reference sheet with a slim page switcher. */
+html.fit-desktop .legal-wrap {
+  display: block;
+}
+
+html.fit-desktop .legal-nav {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 9px;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+html.fit-desktop .legal-nav strong {
+  margin: 0 6px 0 0;
+  font-size: 0.6rem;
+}
+
+html.fit-desktop .legal-nav a {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--cream);
+  font-size: 0.64rem;
+}
+
+html.fit-desktop .legal-nav a.is-active {
+  background: var(--gold-100);
+}
+
+html.fit-desktop .legal-body {
+  max-width: none;
+  column-count: 5;
+  column-gap: 18px;
+  column-rule: 1px solid rgba(11, 31, 58, 0.08);
+  font-size: 0.64rem;
+  line-height: 1.36;
+}
+
+html.fit-desktop .legal-body h2 {
+  margin-top: 0.55em;
+  margin-bottom: 0.2em;
+  font-size: 0.86rem;
+  break-after: avoid;
+}
+
+html.fit-desktop .legal-body h2:first-child {
+  margin-top: 0;
+}
+
+html.fit-desktop .legal-body p,
+html.fit-desktop .legal-body li {
+  font-size: 0.64rem;
+  line-height: 1.36;
+  margin-bottom: 0.42em;
+}
+
+html.fit-desktop .legal-meta {
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  font-size: 0.6rem;
+  break-inside: avoid;
+}
+
+@media (max-width: 1200px) {
+  html.fit-desktop .legal-body {
+    column-count: 3;
+  }
+}
+
+/* Pricing: pack the plan feature lists and let add-ons run in one row. */
+html.fit-desktop body[data-page="pricing"] .price-card {
+  padding: 10px 11px;
+}
+
+html.fit-desktop body[data-page="pricing"] .plan-top {
+  margin-bottom: 3px;
+}
+
+html.fit-desktop body[data-page="pricing"] .plan-name {
+  font-size: 0.82rem;
+}
+
+html.fit-desktop body[data-page="pricing"] .plan-for {
+  min-height: 0;
+  margin-bottom: 4px;
+  font-size: 0.62rem;
+  line-height: 1.34;
+}
+
+html.fit-desktop body[data-page="pricing"] .price-line {
+  margin: 4px 0 2px;
+}
+
+html.fit-desktop body[data-page="pricing"] .price-line .amount {
+  font-size: 1.32rem;
+}
+
+html.fit-desktop body[data-page="pricing"] .price-note {
+  margin-bottom: 6px;
+  font-size: 0.58rem;
+  line-height: 1.3;
+}
+
+html.fit-desktop body[data-page="pricing"] .price-card .btn {
+  min-height: 28px;
+  font-size: 0.64rem;
+}
+
+html.fit-desktop body[data-page="pricing"] .price-features {
+  margin-top: 6px;
+}
+
+html.fit-desktop body[data-page="pricing"] .price-features li {
+  padding: 1px 0;
+  font-size: 0.6rem;
+  line-height: 1.32;
+}
+
+html.fit-desktop body[data-page="pricing"] .compare-table {
+  font-size: 0.58rem;
+}
+
+html.fit-desktop body[data-page="pricing"] .compare-table th,
+html.fit-desktop body[data-page="pricing"] .compare-table td {
+  padding: 3px 6px;
+}
+
+@media (min-width: 1300px) {
+  html.fit-desktop .prose {
+    column-count: 5;
+    column-gap: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Fill the canvas
+   -------------------------------------------------------------------------- */
+
+html.fit-desktop body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+html.fit-desktop main {
+  flex: 0 0 auto;
+}
+
+html.fit-desktop .site-footer {
+  margin-top: auto;
+}
+
+/* Pages with a single content panel (home, tools, resources, legal, article
+   detail) get a full-height panel so the footer sits at the bottom and the
+   page reads as one complete screen rather than a short stack. */
+html.fit-desktop main.fit-solo {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 54px - 75px - 22px);
+}
+
+html.fit-desktop main.fit-solo > section:not(.page-hero) {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+}
+
+html.fit-desktop main.fit-solo > section:not(.page-hero) > .container {
+  width: 100%;
+}
+
+/* Home: let the six cards share the full canvas instead of leaving a quiet
+   band of empty space above and below the grid. */
+html.fit-desktop body[data-page="home"] main.fit-solo > section > .container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+html.fit-desktop body[data-page="home"] .explore-grid {
+  flex: 1 1 auto;
+  grid-auto-rows: minmax(148px, 1fr);
+}
+
+html.fit-desktop body[data-page="home"] .tool-card {
+  justify-content: center;
+}
+
+/* Legal: four readable columns rather than five very narrow ones. */
+@media (min-width: 1300px) {
+  html.fit-desktop .legal-body {
+    column-count: 4;
+    font-size: 0.7rem;
+    line-height: 1.42;
+  }
+
+  html.fit-desktop .legal-body p,
+  html.fit-desktop .legal-body li {
+    font-size: 0.7rem;
+    line-height: 1.42;
+  }
+
+  html.fit-desktop .legal-body h2 {
+    font-size: 0.94rem;
+  }
+}
+
+html.fit-desktop body[data-page="home"] main.fit-solo > section:not(.page-hero) {
+  align-items: stretch;
+}
+
+html.fit-desktop body[data-page="home"] main.fit-solo > section:not(.page-hero) {
+  flex-direction: column;
+}
+
+html.fit-desktop body[data-page="home"] main.fit-solo > section > .container {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+/* Legal documents read better from the top of the sheet. */
+html.fit-desktop body[data-page="legal"] main.fit-solo > section:not(.page-hero) {
+  align-items: flex-start;
+}
