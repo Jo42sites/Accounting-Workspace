@@ -8,10 +8,10 @@
 >
 > **Repository:** [https://github.com/Jo42sites/Accounting-Workspace](https://github.com/Jo42sites/Accounting-Workspace)
 
-TalaPinoy is a static, no-build web app built in the Philippines for accountants, bookkeepers, and small firms everywhere. It combines a public site with a personal and team workspace for client work, tasks, workpapers, documents, review, deadlines, and learning.
+TalaPinoy is a static, no-build web app built in the Philippines for accountants, bookkeepers, and small firms everywhere. It combines an interactive product site with a personal and team workspace for client work, tasks, workpapers, documents, review, deadlines, and learning.
 
 - **Bilingual:** English and Filipino, switchable from every page.
-- **Product-focused:** the site is built around the accountant workspace, its tools, and the app modules — not an accounting services catalogue.
+- **Product-focused and interactive:** the site is built around a live workspace preview, the tools, and the app modules — not an accounting services catalogue. It has no separate company, team, resources, services, or pricing pages.
 - **No build step:** plain HTML, CSS, and JavaScript. Push it to GitHub Pages and it works.
 - **Team workspace:** clients, tasks, checklists, workpapers, document requests, review feedback, deadlines, learning modules, company financial statements, raw-data Excel import, and a statement of shareholders' equity.
 - **Global by default, with regional depth:** the workspace is built for accountants anywhere, with a Philippines compliance library today and room for more regions.
@@ -50,18 +50,12 @@ Reset the demo from **Settings → Data & privacy**. The workspace runs entirely
 
 | Page | Purpose |
 | --- | --- |
-| `index.html` | Workspace home: clients and tasks, tools, financials, workpapers and review, company, and the full workspace. |
-| `workspace.html` | Product page for the workspace, its nine modules, and its privacy model. |
-| `who-we-help.html` | How different accounting practices use the workspace. |
-| `how-it-works.html` | A simple path into the workspace, plus what the first days look like. |
-| `testimonials.html` | Illustrative stories about clearer client work. |
-| `tools.html` | Free tool index. |
+| `index.html` | Interactive workspace home: tabbed preview of Dashboard, Clients, Tasks, and Financials, plus direct module links. |
+| `tools.html` | Interactive tools index with a live quick tax check. |
 | `tools/tax-estimator.html` | 8% vs. graduated tax estimator. |
 | `tools/remittance-calculator.html` | Padala fee + FX spread calculator. |
 | `tools/savings-goal.html` | Savings goal planner. |
 | `tools/deadline-checker.html` | Philippines BIR deadline checker with `.ics` download. |
-| `about.html` | Story, values, team placeholders, coverage. |
-| `faq.html` | Filterable FAQ. |
 | `privacy.html`, `terms.html`, `disclaimers.html` | Legal templates. |
 | `404.html` | GitHub Pages-friendly not-found page. |
 
@@ -87,14 +81,8 @@ Reset the demo from **Settings → Data & privacy**. The workspace runs entirely
 ```text
 TalaPinoy/
 ├── index.html
-├── who-we-help.html
-├── workspace.html
-├── how-it-works.html
-├── testimonials.html
 ├── tools.html
 ├── tools/…
-├── about.html
-├── faq.html
 ├── privacy.html
 ├── terms.html
 ├── disclaimers.html
@@ -115,6 +103,7 @@ TalaPinoy/
 │   │   ├── base.css        # design tokens and shared components
 │   │   ├── site.css        # product site
 │   │   ├── desktop-fit.css # one-screen desktop canvas
+│   │   ├── product.css     # interactive home and tools
 │   │   ├── app.css         # workspace shell
 │   │   ├── app-fit.css     # one-screen workspace content
 │   │   └── team.css        # team workspace components
@@ -123,9 +112,10 @@ TalaPinoy/
 │   │   ├── i18n.js         # language engine and persistence
 │   │   ├── site.js         # header, footer, menus, accordions, reveal
 │   │   ├── desktop-fit.js  # one-screen desktop layout
+│   │   ├── home-live.js    # tabbed workspace preview
+│   │   ├── quick-tools.js  # quick tax check on the tools page
 │   │   ├── calc.js         # tax, remittance, savings, deadline logic
 │   │   ├── tools.js        # public calculators
-│   │   ├── faq.js
 │   │   ├── team-store.js   # team demo state and seed data
 │   │   ├── team-core.js    # team shell, modal, toast, pages registry
 │   │   ├── team-pages-core.js   # dashboard and clients
@@ -265,8 +255,6 @@ Search for these placeholders and replace them:
 
 - `YOURUSERNAME` — GitHub Pages URL in `sitemap.xml`, `robots.txt`, and home JSON-LD.
 - `TalaPinoy` — keep the brand or rename it consistently across HTML, CSS, and content.
-- Team names, credentials, and photos on `about.html` — currently illustrative placeholders.
-- Testimonials on the home page and `testimonials.html` — currently illustrative.
 - Legal pages — review with a qualified lawyer and privacy professional.
 - Tax rules — confirm every rate, threshold, form, and deadline against the latest BIR issuances.
 
@@ -291,8 +279,8 @@ The workspace has its own base currency under **Settings → Preferences**. It c
 
 ## Testing checklist
 
-- [ ] Every marketing page loads with no console errors.
-- [ ] Language switch works on marketing pages and in the team workspace.
+- [ ] Every product page loads with no console errors.
+- [ ] Language switch works on product pages and in the team workspace.
 - [ ] Workspace base currency changes amount formatting in the app.
 - [ ] Mobile menu opens and closes at narrow widths.
 - [ ] Header and footer links resolve.
@@ -325,12 +313,12 @@ The workspace has its own base currency under **Settings → Preferences**. It c
 - The reconciliation and trial balance are demonstration modules, not a full general ledger.
 - Review actions are open in the demo so you can see both the accountant and reviewer workflow.
 - Tax logic is simplified and focused on common self-employed scenarios; it is not a full tax filing engine.
-- The marketing site remains public-facing; the team workspace is a separate internal demo under `app/`.
-- The marketing copy is intentionally warm and plain-language. Have a licensed professional review any client-facing claims.
+- The product site remains public-facing; the team workspace is a separate internal demo under `app/`.
+- The product copy is intentionally warm and plain-language. Have a licensed professional review any client-facing claims.
 - The `og.svg` social image may not render on platforms that require PNG/JPEG. Export a 1200×630 PNG and update the `og:image` meta tags if needed.
 
 ---
 
 ## License
 
-The code is released under the MIT License. See `LICENSE`. The TalaPinoy name, logo, brand assets, service copy, and client-facing content are not licensed for reuse without permission.
+The code is released under the MIT License. See `LICENSE`. The TalaPinoy name, logo, brand assets, product copy, and client-facing content are not licensed for reuse without permission.

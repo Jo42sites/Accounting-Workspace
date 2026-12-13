@@ -1080,18 +1080,18 @@ html.fit-desktop body[data-page="home"] .tool-card {
 @media (min-width: 1300px) {
   html.fit-desktop .legal-body {
     column-count: 4;
-    font-size: 0.7rem;
-    line-height: 1.42;
+    font-size: 0.8rem;
+    line-height: 1.48;
   }
 
   html.fit-desktop .legal-body p,
   html.fit-desktop .legal-body li {
-    font-size: 0.7rem;
-    line-height: 1.42;
+    font-size: 0.8rem;
+    line-height: 1.48;
   }
 
   html.fit-desktop .legal-body h2 {
-    font-size: 0.94rem;
+    font-size: 1rem;
   }
 }
 
@@ -1111,4 +1111,10 @@ html.fit-desktop body[data-page="home"] main.fit-solo > section > .container {
 /* Legal documents read better from the top of the sheet. */
 html.fit-desktop body[data-page="legal"] main.fit-solo > section:not(.page-hero) {
   align-items: flex-start;
+}
+
+/* Tool detail pages: keep the hero short so the calculator gets the room. */
+html.fit-desktop body[data-page="tools"] .page-hero {
+  padding-top: 11px;
+  padding-bottom: 9px;
 }

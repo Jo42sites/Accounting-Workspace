@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TalaPinoy — Accounting workspace for clients, tasks, and financials</title>
-  <meta name="description" content="TalaPinoy is a bilingual workspace for accountants: clients, tasks, workpapers, document requests, review, deadlines, and complete financial statements in one place.">
-  <meta property="og:title" content="TalaPinoy — Accounting workspace for clients, tasks, and financials">
+  <title>TalaPinoy — One screen for the whole accounting job</title>
+  <meta name="description" content="A bilingual workspace for accountants: clients, tasks, workpapers, review, deadlines, and complete financial statements in one place.">
+  <meta property="og:title" content="TalaPinoy — One screen for the whole accounting job">
   <meta property="og:description" content="Clients, tasks, workpapers, review, deadlines, and financial statements in one bilingual workspace.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/img/og.svg">
@@ -18,71 +18,121 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/desktop-fit.css">
+  <link rel="stylesheet" href="assets/css/product.css">
   <script defer src="assets/js/icons.js"></script>
   <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/desktop-fit.js"></script>
+  <script defer src="assets/js/home-live.js"></script>
 </head>
-<body data-page="home" data-root="" data-title-en="TalaPinoy — Accounting workspace for clients, tasks, and financials" data-title-tl="TalaPinoy — Accounting workspace para sa clients, tasks, at financials">
+<body data-page="home" data-root="" data-title-en="TalaPinoy — One screen for the whole accounting job" data-title-tl="TalaPinoy — Isang screen para sa buong accounting job">
   <a class="skip-link" href="#main" data-en="Skip to content" data-tl="Lumaktaw sa nilalaman">Skip to content</a>
   <header id="site-header"></header>
 
-  <main id="main">
+  <main id="main" class="home-live">
+    <div class="home-hero home-card">
+      <span class="hero-star" aria-hidden="true">✦</span>
+      <div class="home-kicker"><span class="live-dot"></span><span data-en="Accountant workspace" data-tl="Workspace para sa accountant">Accountant workspace</span></div>
+      <h1 data-en="One screen for the whole accounting job." data-tl="Isang screen para sa buong accounting job.">One screen for the whole accounting job.</h1>
+      <p data-en="Clients, tasks, workpapers, review, deadlines, and financial statements. Bilingual, browser-based, and ready when you are." data-tl="Clients, tasks, workpapers, review, deadlines, at financial statements. Bilingual, browser-based, at ready kapag handa ka na.">Clients, tasks, workpapers, review, deadlines, and financial statements. Bilingual, browser-based, and ready when you are.</p>
+      <div class="home-actions">
+        <a class="btn btn-gold" href="app/index.html" data-en="Open the workspace" data-tl="Buksan ang workspace">Open the workspace</a>
+        <a class="btn btn-outline" href="tools.html" data-en="Try a tool" data-tl="Subukan ang tool">Try a tool</a>
+      </div>
+      <div class="home-metrics">
+        <div><strong>10</strong><span data-en="modules" data-tl="modules">modules</span></div>
+        <div><strong>5</strong><span data-en="statements" data-tl="statements">statements</span></div>
+        <div><strong>EN / TL</strong><span data-en="bilingual" data-tl="bilingual">bilingual</span></div>
+      </div>
+    </div>
 
-    <section class="section section-white home-intro">
-      <div class="container">
-        <div class="section-head center reveal">
-          <div class="eyebrow center" data-en="Accountant workspace" data-tl="Workspace para sa accountant">Accountant workspace</div>
-          <h1 class="home-title" data-en="One place for clients, tasks, and financial work." data-tl="Isang lugar para sa clients, tasks, at financial work.">One place for clients, tasks, and financial work.</h1>
-          <p data-en="TalaPinoy is a bilingual workspace for accountants: client records, task and deadline management, workpapers, document requests, review, and complete financial statements. Built in the Philippines. Used wherever your clients are." data-tl="Ang TalaPinoy ay isang bilingual workspace para sa mga accountant: client records, task at deadline management, workpapers, document requests, review, at kumpletong financial statements. Ginawa sa Pilipinas. Ginagamit saan man naroroon ang clients mo.">TalaPinoy is a bilingual workspace for accountants: client records, task and deadline management, workpapers, document requests, review, and complete financial statements. Built in the Philippines. Used wherever your clients are.</p>
-          <div class="hero-actions" style="justify-content:center;margin-top:10px;">
-            <a class="btn btn-gold" href="app/index.html" data-en="Open the workspace" data-tl="Buksan ang workspace">Open the workspace</a>
-            <a class="btn btn-outline" href="workspace.html" data-en="Explore the modules" data-tl="Tingnan ang mga module">Explore the modules</a>
+    <div class="home-preview home-card">
+      <div class="preview-head">
+        <div class="preview-label"><span class="live-dot"></span><span data-en="Interactive preview" data-tl="Interactive preview">Interactive preview</span></div>
+        <div class="preview-tabs" role="tablist" aria-label="Workspace preview">
+          <button type="button" class="preview-tab is-active" role="tab" aria-selected="true" data-preview-tab="dashboard">Dashboard</button>
+          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="clients">Clients</button>
+          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="tasks">Tasks</button>
+          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="financials">Financials</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div class="preview-pane is-active" role="tabpanel" data-preview-panel="dashboard">
+          <div class="pv-bar"><div><span class="pv-eyebrow" data-en="Good morning" data-tl="Magandang umaga">Good morning</span><strong>Jo</strong></div><span class="pv-pill gold">3 due this week</span></div>
+          <div class="pv-stats">
+            <div class="pv-stat"><span data-en="Open tasks" data-tl="Open tasks">Open tasks</span><strong>12</strong><small class="up">+4</small></div>
+            <div class="pv-stat"><span data-en="Due this week" data-tl="Due this week">Due this week</span><strong>4</strong><small class="warn">2 urgent</small></div>
+            <div class="pv-stat"><span data-en="Balance check" data-tl="Balance check">Balance check</span><strong>✓</strong><small class="ok">Balanced</small></div>
+          </div>
+          <div class="pv-list">
+            <div class="pv-row"><span class="pv-dot coral"></span><span class="pv-row-main"><strong>Acme Trading</strong><small>March close · in review</small></span><span class="pv-tag coral">Review</span></div>
+            <div class="pv-row"><span class="pv-dot gold"></span><span class="pv-row-main"><strong>Santos Studio</strong><small>BIR 2551Q · due Apr 25</small></span><span class="pv-tag gold">Due soon</span></div>
+            <div class="pv-row"><span class="pv-dot green"></span><span class="pv-row-main"><strong>Northline LLC</strong><small>Bank reconciliation · 2 items left</small></span><span class="pv-tag green">On track</span></div>
+            <div class="pv-row"><span class="pv-dot gold"></span><span class="pv-row-main"><strong>Mercado Retail</strong><small>VAT return · May 10</small></span><span class="pv-tag green">On track</span></div>
+            <div class="pv-row"><span class="pv-dot coral"></span><span class="pv-row-main"><strong>Reyes Freelance</strong><small>Documents missing · 3 items</small></span><span class="pv-tag coral">Follow up</span></div>
+            <div class="pv-row"><span class="pv-dot gold"></span><span class="pv-row-main"><strong>Cruz Consulting</strong><small>Payroll register · due May 15</small></span><span class="pv-tag gold">Due soon</span></div>
           </div>
         </div>
 
-        <div class="explore-grid">
-          <a class="tool-card reveal" href="app/clients.html">
-            <span class="tool-num">01</span>
-            <h3 data-en="Clients &amp; tasks" data-tl="Clients at tasks">Clients &amp; tasks</h3>
-            <p data-en="Client records, deadlines, task lists, and document requests in one place." data-tl="Client records, deadlines, task lists, at document requests sa isang lugar.">Client records, deadlines, task lists, and document requests in one place.</p>
-            <span class="tool-open" data-en="Open clients" data-tl="Buksan ang clients">Open clients <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-          <a class="tool-card reveal reveal-delay-1" href="tools.html">
-            <span class="tool-num">02</span>
-            <h3 data-en="Tools" data-tl="Mga Tool">Tools</h3>
-            <p data-en="Practical calculators for tax estimates, remittances, savings goals, and BIR deadlines." data-tl="Praktikal na calculators para sa tax estimates, remittances, savings goals, at BIR deadlines.">Practical calculators for tax estimates, remittances, savings goals, and BIR deadlines.</p>
-            <span class="tool-open" data-en="Open the tools" data-tl="Buksan ang tools">Open the tools <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-          <a class="tool-card reveal reveal-delay-2" href="app/financials.html">
-            <span class="tool-num">03</span>
-            <h3 data-en="Financials" data-tl="Financials">Financials</h3>
-            <p data-en="Import raw Excel data and build the statement of account, balance sheet, income statement, cash flow, and equity." data-tl="Mag-import ng raw Excel data at bumuo ng statement of account, balance sheet, income statement, cash flow, at equity.">Import raw Excel data and build the statement of account, balance sheet, income statement, cash flow, and equity.</p>
-            <span class="tool-open" data-en="Open financials" data-tl="Buksan ang financials">Open financials <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-          <a class="tool-card reveal" href="app/workpapers.html">
-            <span class="tool-num">04</span>
-            <h3 data-en="Workpapers &amp; review" data-tl="Workpapers at review">Workpapers &amp; review</h3>
-            <p data-en="Bank reconciliation, journal entries, trial balance, review notes, and approvals." data-tl="Bank reconciliation, journal entries, trial balance, review notes, at approvals.">Bank reconciliation, journal entries, trial balance, review notes, and approvals.</p>
-            <span class="tool-open" data-en="Open workpapers" data-tl="Buksan ang workpapers">Open workpapers <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-          <a class="tool-card reveal reveal-delay-1" href="about.html">
-            <span class="tool-num">05</span>
-            <h3 data-en="Company" data-tl="Kumpanya">Company</h3>
-            <p data-en="About TalaPinoy, the team, and the workspace principles." data-tl="Tungkol sa TalaPinoy, ang team, at ang workspace principles.">About TalaPinoy, the team, and the workspace principles.</p>
-            <span class="tool-open" data-en="About TalaPinoy" data-tl="Tungkol sa TalaPinoy">About TalaPinoy <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-          <a class="tool-card reveal reveal-delay-2" href="app/index.html">
-            <span class="tool-num">06</span>
-            <h3 data-en="Team workspace" data-tl="Team workspace">Team workspace</h3>
-            <p data-en="Open the full workspace: dashboard, clients, tasks, documents, calendar, learning, and settings." data-tl="Buksan ang buong workspace: dashboard, clients, tasks, documents, calendar, learning, at settings.">Open the full workspace: dashboard, clients, tasks, documents, calendar, learning, and settings.</p>
-            <span class="tool-open" data-en="Open workspace" data-tl="Buksan ang workspace">Open workspace <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
+        <div class="preview-pane" role="tabpanel" data-preview-panel="clients" hidden>
+          <div class="pv-bar"><div><span class="pv-eyebrow" data-en="Client portfolio" data-tl="Client portfolio">Client portfolio</span><strong>8 clients</strong></div><span class="pv-pill green">All active</span></div>
+          <div class="pv-list">
+            <div class="pv-row"><span class="pv-avatar">AT</span><span class="pv-row-main"><strong>Acme Trading</strong><small>Monthly close · Apr 30</small></span><span class="pv-tag green">On track</span></div>
+            <div class="pv-row"><span class="pv-avatar">SS</span><span class="pv-row-main"><strong>Santos Studio</strong><small>BIR 2551Q · Apr 25</small></span><span class="pv-tag gold">Due soon</span></div>
+            <div class="pv-row"><span class="pv-avatar">NL</span><span class="pv-row-main"><strong>Northline LLC</strong><small>Payroll · May 5</small></span><span class="pv-tag coral">Waiting</span></div>
+            <div class="pv-row"><span class="pv-avatar">MR</span><span class="pv-row-main"><strong>Mercado Retail</strong><small>VAT return · May 10</small></span><span class="pv-tag green">On track</span></div>
+            <div class="pv-row"><span class="pv-avatar">RF</span><span class="pv-row-main"><strong>Reyes Freelance</strong><small>Monthly close · May 12</small></span><span class="pv-tag gold">Documents</span></div>
+            <div class="pv-row"><span class="pv-avatar">CC</span><span class="pv-row-main"><strong>Cruz Consulting</strong><small>Payroll · May 15</small></span><span class="pv-tag green">On track</span></div>
+            <div class="pv-row"><span class="pv-avatar">LV</span><span class="pv-row-main"><strong>Luna Ventures</strong><small>Annual ITR · Apr 15</small></span><span class="pv-tag gold">Due soon</span></div>
+          </div>
+        </div>
+
+        <div class="preview-pane" role="tabpanel" data-preview-panel="tasks" hidden>
+          <div class="pv-bar"><div><span class="pv-eyebrow" data-en="This week" data-tl="Ngayong linggo">This week</span><strong>4 tasks</strong></div><span class="pv-pill gold">2 due</span></div>
+          <div class="pv-progress-list">
+            <div class="pv-progress"><div class="pv-progress-head"><strong>Bank reconciliation</strong><span>80%</span></div><div class="pv-track"><i style="width:80%"></i></div></div>
+            <div class="pv-progress"><div class="pv-progress-head"><strong>Document requests</strong><span>60%</span></div><div class="pv-track"><i style="width:60%"></i></div></div>
+            <div class="pv-progress"><div class="pv-progress-head"><strong>Review checklist</strong><span>40%</span></div><div class="pv-track"><i style="width:40%"></i></div></div>
+            <div class="pv-progress"><div class="pv-progress-head"><strong>Financial statements</strong><span>20%</span></div><div class="pv-track"><i style="width:20%"></i></div></div>
+            <div class="pv-progress"><div class="pv-progress-head"><strong>Payroll register</strong><span>10%</span></div><div class="pv-track"><i style="width:10%"></i></div></div>
+            <div class="pv-progress"><div class="pv-progress-head"><strong>BIR filing pack</strong><span>5%</span></div><div class="pv-track"><i style="width:5%"></i></div></div>
+            <div class="pv-progress"><div class="pv-progress-head"><strong>Client handoff</strong><span>0%</span></div><div class="pv-track"><i style="width:0%"></i></div></div>
+          </div>
+        </div>
+
+        <div class="preview-pane" role="tabpanel" data-preview-panel="financials" hidden>
+          <div class="pv-bar"><div><span class="pv-eyebrow" data-en="March 2026" data-tl="March 2026">March 2026</span><strong data-en="Financial statements" data-tl="Financial statements">Financial statements</strong></div><span class="pv-pill green">Balanced</span></div>
+          <div class="pv-stats four">
+            <div class="pv-stat"><span data-en="Assets" data-tl="Assets">Assets</span><strong>₱2.48M</strong></div>
+            <div class="pv-stat"><span data-en="Liabilities" data-tl="Liabilities">Liabilities</span><strong>₱0.92M</strong></div>
+            <div class="pv-stat"><span data-en="Equity" data-tl="Equity">Equity</span><strong>₱1.56M</strong></div>
+            <div class="pv-stat"><span data-en="Net income" data-tl="Net income">Net income</span><strong>₱184K</strong></div>
+          </div>
+          <div class="pv-chart">
+            <div class="pv-chart-row"><span>Revenue</span><div class="pv-chart-track"><i style="width:100%"></i></div><strong>620</strong></div>
+            <div class="pv-chart-row"><span>Expenses</span><div class="pv-chart-track"><i class="soft" style="width:70%"></i></div><strong>436</strong></div>
+            <div class="pv-chart-row"><span>Net</span><div class="pv-chart-track"><i class="green" style="width:30%"></i></div><strong>184</strong></div>
+          </div>
+          <div class="pv-statements">
+            <span><i class="ok">✓</i> Statement of account</span>
+            <span><i class="ok">✓</i> Balance sheet</span>
+            <span><i class="ok">✓</i> Income statement</span>
+            <span><i class="ok">✓</i> Cash flow</span>
+            <span><i class="ok">✓</i> Shareholders' equity</span>
+          </div>
         </div>
       </div>
-    </section>
 
+      <a class="preview-open" data-preview-link href="app/index.html"><span data-en="Open dashboard" data-tl="Buksan ang dashboard">Open dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></a>
+    </div>
 
+    <div class="home-modules">
+      <a class="module-tile" href="app/clients.html"><span class="icon-tile blue" data-icon="users" data-icon-size="22"></span><span><strong data-en="Clients" data-tl="Clients">Clients</strong><small data-en="Profiles, deadlines, documents" data-tl="Profiles, deadlines, documents">Profiles, deadlines, documents</small></span><span class="module-arrow">↗</span></a>
+      <a class="module-tile" href="app/tasks.html"><span class="icon-tile coral" data-icon="checkCircle" data-icon-size="22"></span><span><strong data-en="Tasks" data-tl="Tasks">Tasks</strong><small data-en="Checklists, hints, review" data-tl="Checklists, hints, review">Checklists, hints, review</small></span><span class="module-arrow">↗</span></a>
+      <a class="module-tile" href="app/workpapers.html"><span class="icon-tile green" data-icon="calculator" data-icon-size="22"></span><span><strong data-en="Workpapers" data-tl="Workpapers">Workpapers</strong><small data-en="Bank rec, journals, trial balance" data-tl="Bank rec, journals, trial balance">Bank rec, journals, trial balance</small></span><span class="module-arrow">↗</span></a>
+      <a class="module-tile" href="app/financials.html"><span class="icon-tile gold" data-icon="chart" data-icon-size="22"></span><span><strong data-en="Financials" data-tl="Financials">Financials</strong><small data-en="Excel import, 5 statements" data-tl="Excel import, 5 statements">Excel import, 5 statements</small></span><span class="module-arrow">↗</span></a>
+    </div>
   </main>
 
   <footer id="site-footer"></footer>

@@ -123,7 +123,7 @@
 
   var tools = [
     {
-      href: root + "workspace.html",
+      href: root + "app/index.html",
       icon: "grid",
       en: "Team workspace",
       tl: "Team workspace",
@@ -166,9 +166,6 @@
 
   function isActive(section) {
     if (section === "home") return page === "home";
-    if (section === "company") {
-      return ["about", "who-we-help", "how-it-works", "testimonials", "faq"].indexOf(page) !== -1;
-    }
     if (section === "tools") return page === "tools";
     return page === section;
   }
@@ -263,7 +260,6 @@
       L("Primary navigation", "Pangunahing navigation") +
       '">' +
       navItem(L("Home", "Home"), root + "index.html", "home") +
-      navItem(L("Workspace", "Workspace"), root + "workspace.html", "workspace") +
       dropdown(
         "tools-menu",
         L("Tools", "Mga Tool"),
@@ -273,64 +269,13 @@
         "All free tools",
         "Lahat ng libreng tool"
       ) +
-      dropdown(
-        "company-menu",
-        L("Company", "Kumpanya"),
-        "company",
-        [
-          {
-            href: root + "about.html",
-            icon: "users",
-            en: "About TalaPinoy",
-            tl: "Tungkol sa TalaPinoy",
-            dEn: "Story, values, and the team behind the work.",
-            dTl: "Kuwento, values, at team sa likod ng trabaho.",
-          },
-          {
-            href: root + "who-we-help.html",
-            icon: "user",
-            en: "Who we help",
-            tl: "Para kanino",
-            dEn: "Solo accountants, bookkeeping teams, small firms, and cross-border practices.",
-            dTl: "Solo accountants, bookkeeping teams, small firms, at cross-border practices.",
-          },
-          {
-            href: root + "how-it-works.html",
-            icon: "repeat",
-            en: "How it works",
-            tl: "Paano ito gumagana",
-            dEn: "Set up a client, work the checklist, review, and close.",
-            dTl: "I-set up ang client, gawin ang checklist, i-review, at i-close.",
-          },
-          {
-            href: root + "testimonials.html",
-            icon: "message",
-            en: "Client stories",
-            tl: "Kuwento ng clients",
-            dEn: "What a calmer close feels like.",
-            dTl: "Pakiramdam ng mas kalmadong close.",
-          },
-          {
-            href: root + "faq.html",
-            icon: "message",
-            en: "FAQ",
-            tl: "FAQ",
-            dEn: "Straight answers to common questions.",
-            dTl: "Tuwirang sagot sa mga karaniwang tanong.",
-          },
-        ],
-        root + "about.html",
-        "About TalaPinoy",
-        "Tungkol sa TalaPinoy",
-        false
-      ) +
       "</nav>" +
       '<div class="header-actions">' +
       langBtns +
       '<a class="btn btn-sm btn-ghost header-login" href="' +
       root +
       'app/index.html">' +
-      L("Team workspace", "Team workspace") +
+      L("Open workspace", "Buksan ang workspace") +
       "</a>" +
       '<button class="mobile-toggle" type="button" data-mobile-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="' +
       L("Open menu", "Buksan ang menu") +
@@ -365,25 +310,13 @@
       'index.html">' +
       L("Home", "Home") +
       "</a>" +
-      '<a class="m-link" href="' +
-      root +
-      'workspace.html">' +
-      L("Workspace", "Workspace") +
-      "</a>" +
       mobileGroup(L("Tools", "Mga Tool"), tools) +
-      mobileGroup(L("Company", "Kumpanya"), [
-        { href: root + "about.html", en: "About TalaPinoy", tl: "Tungkol sa TalaPinoy" },
-        { href: root + "who-we-help.html", en: "Who we help", tl: "Para kanino" },
-        { href: root + "how-it-works.html", en: "How it works", tl: "Paano ito gumagana" },
-        { href: root + "testimonials.html", en: "Client stories", tl: "Kuwento ng clients" },
-        { href: root + "faq.html", en: "FAQ", tl: "FAQ" },
-      ]) +
       "</div>" +
       '<div class="m-actions">' +
       '<a class="btn btn-block" href="' +
       root +
       'app/index.html">' +
-      L("Open team workspace", "Buksan ang team workspace") +
+      L("Open workspace", "Buksan ang workspace") +
       "</a>" +
       "</div>"
     );
@@ -402,8 +335,8 @@
       '</span><span class="brand-name">Tala<span>Pinoy</span></span></a>' +
       '<p class="footer-tagline">' +
       L(
-        "Accounting, tax, and clarity for accountants worldwide.",
-        "Accounting, tax, at clarity para sa mga accountant sa buong mundo."
+        "A bilingual workspace for accountants everywhere.",
+        "Isang bilingual workspace para sa mga accountant sa buong mundo."
       ) +
       "</p>" +
       "</div></div>" +

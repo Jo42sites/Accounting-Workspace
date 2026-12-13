@@ -10,7 +10,7 @@
 
   var MIN_WIDTH = 900;
   var MIN_HEIGHT = 560;
-  var MIN_SCALE = 0.54;
+  var MIN_SCALE = 0.72;
   var html = document.documentElement;
   var main = null;
   var mosaic = null;

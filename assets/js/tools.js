@@ -834,9 +834,7 @@
       form +
       '<div class="calc-result" id="tool-result">' +
       results +
-      "</div></div>" +
-      notes(tool) +
-      "";
+      "</div></div>";
 
     if (TP.hydrateIcons) TP.hydrateIcons(app);
   }

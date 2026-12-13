@@ -9,7 +9,7 @@
 
   var MIN_WIDTH = 860;
   var MIN_HEIGHT = 540;
-  var MIN_SCALE = 0.62;
+  var MIN_SCALE = 0.72;
   var html = document.documentElement;
   var content = null;
   var frame = 0;

@@ -17,83 +17,96 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/desktop-fit.css">
+  <link rel="stylesheet" href="assets/css/product.css">
   <script defer src="assets/js/icons.js"></script>
   <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/desktop-fit.js"></script>
+  <script defer src="assets/js/calc.js"></script>
+  <script defer src="assets/js/quick-tools.js"></script>
 </head>
 <body data-page="tools" data-root="" data-title-en="Free accounting tools — TalaPinoy" data-title-tl="Libreng accounting tools — TalaPinoy">
   <a class="skip-link" href="#main" data-en="Skip to content" data-tl="Lumaktaw sa nilalaman">Skip to content</a>
   <header id="site-header"></header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <div class="breadcrumb"><a href="index.html" data-en="Home" data-tl="Home">Home</a><span>/</span><span data-en="Tools" data-tl="Mga Tool">Tools</span></div>
-        <div class="eyebrow" data-en="Free, no sign-up" data-tl="Libre, walang sign-up">Free, no sign-up</div>
-        <h1 data-en="A number you can trust, before you commit." data-tl="Numerong mapagkakatiwalaan, bago ka mag-commit.">A number you can trust, before you commit.</h1>
-        <p data-en="These calculators use the same logic as our accounting workpapers. They are planning tools, not a substitute for personalized advice — but they are a much better starting point than a guess." data-tl="Ginagamit ng mga calculator na ito ang parehong logic ng accounting workpapers namin. Planning tools sila, hindi kapalit ng personalized advice — pero mas magandang simula kaysa hula.">These calculators use the same logic as our accounting workpapers. They are planning tools, not a substitute for personalized advice — but they are a much better starting point than a guess.</p>
+  <main id="main" class="tools-live">
+    <div class="tools-hero">
+      <div>
+        <div class="eyebrow" data-en="Four free tools" data-tl="Apat na libreng tool">Four free tools</div>
+        <h1 data-en="A number you can trust." data-tl="Numerong mapagkakatiwalaan.">A number you can trust.</h1>
+        <p data-en="Browser-based calculators built on the same logic as the workspace. No sign-up, no bank connection." data-tl="Browser-based calculators na gamit ang parehong logic ng workspace. Walang sign-up, walang bank connection.">Browser-based calculators built on the same logic as the workspace. No sign-up, no bank connection.</p>
       </div>
-    </section>
+      <a class="btn btn-outline" href="app/index.html" data-en="Open workspace" data-tl="Buksan ang workspace">Open workspace</a>
+    </div>
 
-    <section class="section section-white">
-      <div class="container">
-        <div class="tool-grid">
-          <a class="tool-card reveal" href="tools/tax-estimator.html">
-            <span class="tool-num">01</span>
-            <h3 data-en="Freelancer tax estimator" data-tl="Tax estimator para sa freelancer">Freelancer tax estimator</h3>
-            <p data-en="Compare the 8% flat option and graduated rates, including the 40% OSD and basic percentage tax." data-tl="Ikumpara ang 8% flat option at graduated rates, kasama ang 40% OSD at basic percentage tax.">Compare the 8% flat option and graduated rates, including the 40% OSD and basic percentage tax.</p>
-            <span class="tool-open" data-en="Open calculator" data-tl="Buksan ang calculator">Open calculator <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-          <a class="tool-card reveal reveal-delay-1" href="tools/remittance-calculator.html">
-            <span class="tool-num">02</span>
-            <h3 data-en="Padala cost calculator" data-tl="Padala cost calculator">Padala cost calculator</h3>
-            <p data-en="See what a remittance really costs once the fee and the exchange-rate spread are included." data-tl="Tingnan ang totoong gastos sa padala kapag kasama ang fee at exchange-rate spread.">See what a remittance really costs once the fee and the exchange-rate spread are included.</p>
-            <span class="tool-open" data-en="Open calculator" data-tl="Buksan ang calculator">Open calculator <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-          <a class="tool-card reveal reveal-delay-2" href="tools/savings-goal.html">
-            <span class="tool-num">03</span>
-            <h3 data-en="Savings goal planner" data-tl="Savings goal planner">Savings goal planner</h3>
-            <p data-en="Turn a tuition, house, or emergency-fund target into a monthly amount you can commit to." data-tl="Gawing buwanang halaga ang tuition, bahay, o emergency-fund target na kaya mong panindigan.">Turn a tuition, house, or emergency-fund target into a monthly amount you can commit to.</p>
-            <span class="tool-open" data-en="Open planner" data-tl="Buksan ang planner">Open planner <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-          <a class="tool-card reveal reveal-delay-3" href="tools/deadline-checker.html">
-            <span class="tool-num">04</span>
-            <h3 data-en="BIR deadline checker" data-tl="BIR deadline checker">BIR deadline checker</h3>
-            <p data-en="Pick your taxpayer type and see the next forms, dates, and what to prepare." data-tl="Piliin ang taxpayer type mo at tingnan ang susunod na forms, dates, at dapat ihanda.">Pick your taxpayer type and see the next forms, dates, and what to prepare.</p>
-            <span class="tool-open" data-en="Check my deadlines" data-tl="Tingnan ang deadlines ko">Check my deadlines <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 20 12l-6.5 5.5"/></svg></span>
-          </a>
-        </div>
-
-        <div class="grid grid-3 mt-4">
-          <div class="card card-pad reveal">
-            <span class="icon-tile" data-icon="shield" data-icon-size="22"></span>
-            <h3 class="mt-2" data-en="Private by default" data-tl="Private by default">Private by default</h3>
-            <p class="small muted" data-en="Calculations run in your browser. We do not ask for a bank connection or store your inputs on a server." data-tl="Tumatakbo ang calculations sa browser mo. Hindi kami nanghihingi ng bank connection o nag-iimbak ng inputs sa server.">Calculations run in your browser. We do not ask for a bank connection or store your inputs on a server.</p>
-          </div>
-          <div class="card card-pad reveal reveal-delay-1">
-            <span class="icon-tile coral" data-icon="percent" data-icon-size="22"></span>
-            <h3 class="mt-2" data-en="Rules with dates" data-tl="Rules na may petsa">Rules with dates</h3>
-            <p class="small muted" data-en="Tax rules change. We show the assumptions and effective dates, and we keep the logic in one place so updates are easier." data-tl="Nagbabago ang tax rules. Ipinapakita namin ang assumptions at effective dates, at nasa isang lugar ang logic para mas madaling i-update.">Tax rules change. We show the assumptions and effective dates, and we keep the logic in one place so updates are easier.</p>
-          </div>
-          <div class="card card-pad reveal reveal-delay-2">
-            <span class="icon-tile green" data-icon="message" data-icon-size="22"></span>
-            <h3 class="mt-2" data-en="A human next step" data-tl="Totoong tao sa susunod">A human next step</h3>
-            <p class="small muted" data-en="If the result raises a question, open the team workspace and keep the result with the rest of your notes." data-tl="Kung may tanong ang resulta, buksan ang team workspace at itago ang resulta kasama ng iba mong notes.">If the result raises a question, open the team workspace and keep the result with the rest of your notes.</p>
-          </div>
-        </div>
-
-        <div class="alert mt-4">
-          <span data-icon="info" data-icon-size="20"></span>
-          <div>
-            <strong data-en="Planning estimates, not tax advice" data-tl="Planning estimates, hindi tax advice">Planning estimates, not tax advice</strong>
-            <span data-en="The calculators use simplified assumptions and current-rate placeholders. Your actual filing depends on your registration, records, residency, and the latest BIR issuances. Ask a licensed professional before acting." data-tl="Gumagamit ang calculators ng simplified assumptions at current-rate placeholders. Ang aktwal na filing mo ay depende sa registration, records, residency, at pinakabagong BIR issuances. Magtanong sa licensed professional bago kumilos.">The calculators use simplified assumptions and current-rate placeholders. Your actual filing depends on your registration, records, residency, and the latest BIR issuances. Ask a licensed professional before acting.</span>
-          </div>
-        </div>
+    <div class="tools-body">
+      <div class="tools-grid-live">
+        <a class="tool-live-card" href="tools/tax-estimator.html">
+          <span class="icon-tile blue" data-icon="percent" data-icon-size="22"></span>
+          <span class="tool-live-copy">
+            <strong data-en="Freelancer tax estimator" data-tl="Tax estimator para sa freelancer">Freelancer tax estimator</strong>
+            <p data-en="Compare the 8% flat option with graduated rates." data-tl="Ikumpara ang 8% flat option sa graduated rates.">Compare the 8% flat option with graduated rates.</p>
+            <div class="tool-art art-tax" aria-hidden="true">
+              <div class="mini-bar"><span>8%</span><div><i style="width:38%"></i></div><em>76K</em></div>
+              <div class="mini-bar"><span>Grad</span><div><i class="soft" style="width:100%"></i></div><em>123K</em></div>
+            </div>
+            <span data-en="Open calculator →" data-tl="Buksan ang calculator →">Open calculator →</span>
+          </span>
+        </a>
+        <a class="tool-live-card" href="tools/remittance-calculator.html">
+          <span class="icon-tile coral" data-icon="send" data-icon-size="22"></span>
+          <span class="tool-live-copy">
+            <strong data-en="Padala cost calculator" data-tl="Padala cost calculator">Padala cost calculator</strong>
+            <p data-en="See the real cost: fee plus FX spread." data-tl="Tingnan ang totoong gastos: fee at FX spread.">See the real cost: fee plus FX spread.</p>
+            <div class="tool-art art-remit" aria-hidden="true">
+              <div class="mini-bar"><span>Fee</span><div><i style="width:25%"></i></div><em>₱150</em></div>
+              <div class="mini-bar"><span>FX</span><div><i class="soft" style="width:62%"></i></div><em>0.8%</em></div>
+            </div>
+            <span data-en="Open calculator →" data-tl="Buksan ang calculator →">Open calculator →</span>
+          </span>
+        </a>
+        <a class="tool-live-card" href="tools/savings-goal.html">
+          <span class="icon-tile green" data-icon="target" data-icon-size="22"></span>
+          <span class="tool-live-copy">
+            <strong data-en="Savings goal planner" data-tl="Savings goal planner">Savings goal planner</strong>
+            <p data-en="Turn a goal into a monthly amount." data-tl="Gawing buwanang halaga ang isang goal.">Turn a goal into a monthly amount.</p>
+            <div class="tool-art art-savings" aria-hidden="true"><div class="mini-ring"><span>62%</span></div><em>₱12,400 / month</em></div>
+            <span data-en="Open planner →" data-tl="Buksan ang planner →">Open planner →</span>
+          </span>
+        </a>
+        <a class="tool-live-card" href="tools/deadline-checker.html">
+          <span class="icon-tile" data-icon="calendar" data-icon-size="22"></span>
+          <span class="tool-live-copy">
+            <strong data-en="BIR deadline checker" data-tl="BIR deadline checker">BIR deadline checker</strong>
+            <p data-en="See the next forms and dates." data-tl="Tingnan ang susunod na forms at dates.">See the next forms and dates.</p>
+            <div class="tool-art art-dates" aria-hidden="true"><span>Apr 15</span><span>Apr 25</span><span>May 10</span></div>
+            <span data-en="Check deadlines →" data-tl="Tingnan ang deadlines →">Check deadlines →</span>
+          </span>
+        </a>
       </div>
-    </section>
 
-    
+      <div class="quick-card">
+        <div class="quick-head">
+          <span class="icon-tile gold" data-icon="calculator" data-icon-size="22"></span>
+          <div><strong data-en="Quick tax check" data-tl="Mabilis na tax check">Quick tax check</strong><span data-en="8% flat vs graduated" data-tl="8% flat vs graduated">8% flat vs graduated</span></div>
+        </div>
+        <label class="quick-label" for="quick-gross"><span data-en="Gross receipts (PHP)" data-tl="Gross receipts (PHP)">Gross receipts (PHP)</span><input id="quick-gross" type="number" min="0" step="10000" inputmode="numeric" value="1200000"></label>
+        <div class="quick-results">
+          <div class="quick-result" id="quick-eight-box"><span data-en="8% flat" data-tl="8% flat">8% flat</span><strong id="quick-eight">₱76,000</strong></div>
+          <div class="quick-result" id="quick-grad-box"><span data-en="Graduated" data-tl="Graduated">Graduated</span><strong id="quick-grad">₱122,500</strong></div>
+          <div class="quick-result"><span data-en="Difference" data-tl="Difference">Difference</span><strong id="quick-diff">₱46,500</strong></div>
+          <div class="quick-result"><span data-en="Monthly set-aside" data-tl="Monthly set-aside">Monthly set-aside</span><strong id="quick-month">₱6,333</strong></div>
+          <div class="quick-result"><span data-en="Effective rate" data-tl="Effective rate">Effective rate</span><strong id="quick-rate">6.3%</strong></div>
+        </div>
+        <div class="quick-chart" aria-hidden="true">
+          <div class="quick-bar"><span>8%</span><div><i id="quick-bar-eight" style="width:62%"></i></div><strong id="quick-bar-eight-label">76K</strong></div>
+          <div class="quick-bar"><span>Grad</span><div><i class="soft" id="quick-bar-grad" style="width:100%"></i></div><strong id="quick-bar-grad-label">122K</strong></div>
+        </div>
+        <div class="quick-recommend"><span class="icon-tile green" data-icon="checkCircle" data-icon-size="18"></span><div><strong id="quick-verdict">8% option looks lower</strong><span data-en="Based on gross receipts and 40% OSD. Not tax advice." data-tl="Batay sa gross receipts at 40% OSD. Hindi tax advice.">Based on gross receipts and 40% OSD. Not tax advice.</span></div></div>
+        <div class="quick-note" id="quick-note" data-en="The 8% option is lower on this input." data-tl="Mas mababa ang 8% option sa input na ito.">The 8% option is lower on this input.</div>
+        <a class="btn btn-gold btn-block" href="tools/tax-estimator.html" data-en="Open the full calculator" data-tl="Buksan ang full calculator">Open the full calculator</a>
+      </div>
+    </div>
   </main>
 
   <footer id="site-footer"></footer>
