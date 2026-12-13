@@ -77,7 +77,7 @@
     <p class="tagalog">Maaaring lumipat ang page na ito, o may mali sa link.</p>
     <div class="actions">
       <a class="primary" data-home href="./index.html">Back to home</a>
-      <a class="secondary" data-home href="./resources.html">Browse resources</a>
+      <a class="secondary" data-home href="./tools.html">Browse tools</a>
     </div>
     <div class="small">TalaPinoy · Accounting workspace for a global practice</div>
   </main>
@@ -89,7 +89,7 @@
         base = "/" + parts[0] + "/";
       }
       document.querySelectorAll("[data-home]").forEach(function (a, index) {
-        a.href = base + (index === 0 ? "index.html" : "resources.html");
+        a.href = base + (index === 0 ? "index.html" : "tools.html");
       });
     })();
   </script>

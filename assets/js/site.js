@@ -121,59 +121,6 @@
     rates: CURRENCY_RATES,
   };
 
-  var services = [
-    {
-      href: root + "services/bookkeeping.html",
-      icon: "book",
-      en: "Bookkeeping & monthly close",
-      tl: "Bookkeeping at monthly close",
-      shortEn: "Bookkeeping",
-      shortTl: "Bookkeeping",
-      dEn: "Clean books, reconciled accounts, and reports you can actually read.",
-      dTl: "Malinis na libro, reconciled accounts, at reports na madaling intindihin.",
-    },
-    {
-      href: root + "services/tax-compliance.html",
-      icon: "receipt",
-      en: "Tax & compliance",
-      tl: "Tax at compliance",
-      shortEn: "Tax & compliance",
-      shortTl: "Tax at compliance",
-      dEn: "Registration, filings, deadlines, and a calm plan for every quarter.",
-      dTl: "Registration, filings, deadlines, at kalmadong plano bawat quarter.",
-    },
-    {
-      href: root + "services/freelancers.html",
-      icon: "laptop",
-      en: "Freelancers & self-employed",
-      tl: "Freelancers at self-employed",
-      shortEn: "Freelancers",
-      shortTl: "Freelancers",
-      dEn: "8% vs. graduated, invoices, receipts, and foreign-client income.",
-      dTl: "8% vs. graduated, invoices, resibo, at kita mula sa foreign clients.",
-    },
-    {
-      href: root + "services/business.html",
-      icon: "building",
-      en: "Business & payroll",
-      tl: "Negosyo at payroll",
-      shortEn: "Business",
-      shortTl: "Negosyo",
-      dEn: "Books, payroll, and compliance for growing businesses.",
-      dTl: "Libro, payroll, at compliance para sa lumalaking negosyo.",
-    },
-    {
-      href: root + "services/ofw.html",
-      icon: "plane",
-      en: "Cross-border & global mobility",
-      tl: "Cross-border at global mobility",
-      shortEn: "Global mobility",
-      shortTl: "Global mobility",
-      dEn: "Cross-border income, remittances, savings, property goals, and tax coordination.",
-      dTl: "Cross-border income, remittances, savings, property goals, at tax coordination.",
-    },
-  ];
-
   var tools = [
     {
       href: root + "workspace.html",
@@ -220,9 +167,9 @@
   function isActive(section) {
     if (section === "home") return page === "home";
     if (section === "company") {
-      return ["about", "who-we-help", "how-it-works", "testimonials"].indexOf(page) !== -1;
+      return ["about", "who-we-help", "how-it-works", "testimonials", "faq"].indexOf(page) !== -1;
     }
-    if (section === "tools") return page === "tools" || page === "workspace";
+    if (section === "tools") return page === "tools";
     return page === section;
   }
 
@@ -316,15 +263,7 @@
       L("Primary navigation", "Pangunahing navigation") +
       '">' +
       navItem(L("Home", "Home"), root + "index.html", "home") +
-      dropdown(
-        "services-menu",
-        L("Services", "Serbisyo"),
-        "services",
-        services,
-        root + "services.html",
-        "All services",
-        "Lahat ng serbisyo"
-      ) +
+      navItem(L("Workspace", "Workspace"), root + "workspace.html", "workspace") +
       dropdown(
         "tools-menu",
         L("Tools", "Mga Tool"),
@@ -333,49 +272,6 @@
         root + "tools.html",
         "All free tools",
         "Lahat ng libreng tool"
-      ) +
-      navItem(L("Pricing", "Presyo"), root + "pricing.html", "pricing") +
-      dropdown(
-        "resources-menu",
-        L("Resources", "Gabay"),
-        "resources",
-        [
-          {
-            href: root + "resources/bir-deadlines.html",
-            icon: "calendar",
-            en: "BIR deadlines",
-            tl: "BIR deadlines",
-            dEn: "The dates to keep on your wall.",
-            dTl: "Mga petsang dapat nasa kalendaryo mo.",
-          },
-          {
-            href: root + "resources/glossary.html",
-            icon: "book",
-            en: "Accounting glossary",
-            tl: "Accounting glossary",
-            dEn: "BIR terms in plain English and Filipino.",
-            dTl: "Mga BIR term sa simpleng English at Filipino.",
-          },
-          {
-            href: root + "resources/guides.html",
-            icon: "file",
-            en: "Guides",
-            tl: "Mga gabay",
-            dEn: "Practical walkthroughs for real-life finances.",
-            dTl: "Praktikal na walkthrough para sa totoong buhay.",
-          },
-          {
-            href: root + "faq.html",
-            icon: "message",
-            en: "FAQ",
-            tl: "FAQ",
-            dEn: "Straight answers to common questions.",
-            dTl: "Tuwirang sagot sa mga karaniwang tanong.",
-          },
-        ],
-        root + "resources.html",
-        "All resources",
-        "Lahat ng gabay"
       ) +
       dropdown(
         "company-menu",
@@ -414,6 +310,14 @@
             dEn: "What clarity can feel like in real life.",
             dTl: "Pakiramdam ng clarity sa totoong buhay.",
           },
+          {
+            href: root + "faq.html",
+            icon: "message",
+            en: "FAQ",
+            tl: "FAQ",
+            dEn: "Straight answers to common questions.",
+            dTl: "Tuwirang sagot sa mga karaniwang tanong.",
+          },
         ],
         root + "about.html",
         "About TalaPinoy",
@@ -422,13 +326,6 @@
       ) +
       "</nav>" +
       '<div class="header-actions">' +
-      '<label class="header-currency"><span class="sr-only">' +
-      L("Currency", "Currency") +
-      '</span><select class="currency-select" data-currency-select aria-label="' +
-      L("Currency", "Currency") +
-      '">' +
-      currencyOptionsHTML(currency) +
-      "</select></label>" +
       langBtns +
       '<a class="btn btn-sm btn-ghost header-login" href="' +
       root +
@@ -468,35 +365,21 @@
       'index.html">' +
       L("Home", "Home") +
       "</a>" +
-      mobileGroup(L("Services", "Serbisyo"), services) +
-      mobileGroup(L("Tools", "Mga Tool"), tools) +
       '<a class="m-link" href="' +
       root +
-      'pricing.html">' +
-      L("Pricing", "Presyo") +
+      'workspace.html">' +
+      L("Workspace", "Workspace") +
       "</a>" +
-      mobileGroup(L("Resources", "Gabay"), [
-        { href: root + "resources.html", en: "All resources", tl: "Lahat ng gabay" },
-        { href: root + "resources/bir-deadlines.html", en: "BIR deadlines", tl: "BIR deadlines" },
-        { href: root + "resources/glossary.html", en: "Accounting glossary", tl: "Accounting glossary" },
-        { href: root + "resources/guides.html", en: "Guides", tl: "Mga gabay" },
-        { href: root + "faq.html", en: "FAQ", tl: "FAQ" },
-      ]) +
+      mobileGroup(L("Tools", "Mga Tool"), tools) +
       mobileGroup(L("Company", "Kumpanya"), [
         { href: root + "about.html", en: "About TalaPinoy", tl: "Tungkol sa TalaPinoy" },
         { href: root + "who-we-help.html", en: "Who we help", tl: "Para kanino" },
         { href: root + "how-it-works.html", en: "How it works", tl: "Paano ito gumagana" },
         { href: root + "testimonials.html", en: "Client stories", tl: "Kuwento ng clients" },
+        { href: root + "faq.html", en: "FAQ", tl: "FAQ" },
       ]) +
       "</div>" +
       '<div class="m-actions">' +
-      '<div class="m-currency"><label for="mobile-currency">' +
-      L("Currency", "Currency") +
-      '</label><select id="mobile-currency" class="select" data-currency-select aria-label="' +
-      L("Currency", "Currency") +
-      '">' +
-      currencyOptionsHTML(currency) +
-      "</select></div>" +
       '<a class="btn btn-block" href="' +
       root +
       'app/index.html">' +

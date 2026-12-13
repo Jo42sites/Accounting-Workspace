@@ -11,7 +11,7 @@
 TalaPinoy is a static, no-build web app built in the Philippines for accountants, bookkeepers, and small firms everywhere. It combines a public site with a personal and team workspace for client work, tasks, workpapers, documents, review, deadlines, and learning.
 
 - **Bilingual:** English and Filipino, switchable from every page.
-- **Multi-page:** every service, tool, resource, and workspace module has its own page.
+- **Product-focused:** the site is built around the accountant workspace, its tools, and the app modules — not an accounting services catalogue.
 - **No build step:** plain HTML, CSS, and JavaScript. Push it to GitHub Pages and it works.
 - **Team workspace:** clients, tasks, checklists, workpapers, document requests, review feedback, deadlines, learning modules, company financial statements, raw-data Excel import, and a statement of shareholders' equity.
 - **Global by default, with regional depth:** the workspace is built for accountants anywhere, with a Philippines compliance library today and room for more regions.
@@ -46,35 +46,20 @@ Reset the demo from **Settings → Data & privacy**. The workspace runs entirely
 
 ## What is included
 
-### Marketing site
+### Product site
 
 | Page | Purpose |
 | --- | --- |
-| `index.html` | Compact home: hero, country strip, an “Explore TalaPinoy” hub linking to every major section, values, one client story, and CTA. |
-| `who-we-help.html` | Detailed paths for cross-border professionals, freelancers, business owners, and families. |
-| `workspace.html` | Marketing page for the team workspace, its nine modules, and its privacy model. |
-| `how-it-works.html` | The three-step engagement, first-months timeline, checklist, time zones, and FAQ. |
-| `testimonials.html` | Six illustrative client stories and “what clients notice” sections. |
-| `services.html` | Service overview and engagement process. |
-| `services/bookkeeping.html` | Bookkeeping and monthly close detail. |
-| `services/tax-compliance.html` | Tax registration, compliance, and filing detail, with deep Philippines coverage. |
-| `services/freelancers.html` | Freelancer and self-employed accounting detail. |
-| `services/business.html` | Business accounting and payroll detail. |
-| `services/ofw.html` | Cross-border and global mobility detail. |
+| `index.html` | Workspace home: clients and tasks, tools, financials, workpapers and review, company, and the full workspace. |
+| `workspace.html` | Product page for the workspace, its nine modules, and its privacy model. |
+| `who-we-help.html` | How different accounting practices use the workspace. |
+| `how-it-works.html` | A simple path into the workspace, plus what the first days look like. |
+| `testimonials.html` | Illustrative stories about clearer client work. |
 | `tools.html` | Free tool index. |
 | `tools/tax-estimator.html` | 8% vs. graduated tax estimator. |
 | `tools/remittance-calculator.html` | Padala fee + FX spread calculator. |
 | `tools/savings-goal.html` | Savings goal planner. |
 | `tools/deadline-checker.html` | Philippines BIR deadline checker with `.ics` download. |
-| `pricing.html` | Packages, comparison table, add-ons, pricing FAQ. |
-| `resources.html` | Resource hub. |
-| `resources/bir-deadlines.html` | Filterable BIR deadline table. |
-| `resources/glossary.html` | 26+ plain-language accounting terms. |
-| `resources/guides.html` | Guide index. |
-| `resources/guide-bir-registration.html` | BIR registration guide. |
-| `resources/guide-eight-percent.html` | 8% vs. graduated guide. |
-| `resources/guide-ofw-income.html` | Cross-border income and residency guide. |
-| `resources/guide-freelancer-bookkeeping.html` | Bookkeeping habit guide. |
 | `about.html` | Story, values, team placeholders, coverage. |
 | `faq.html` | Filterable FAQ. |
 | `privacy.html`, `terms.html`, `disclaimers.html` | Legal templates. |
@@ -106,13 +91,8 @@ TalaPinoy/
 ├── workspace.html
 ├── how-it-works.html
 ├── testimonials.html
-├── services.html
-├── services/…
 ├── tools.html
 ├── tools/…
-├── pricing.html
-├── resources.html
-├── resources/…
 ├── about.html
 ├── faq.html
 ├── privacy.html
@@ -133,18 +113,18 @@ TalaPinoy/
 ├── assets/
 │   ├── css/
 │   │   ├── base.css        # design tokens and shared components
-│   │   ├── site.css        # marketing site
+│   │   ├── site.css        # product site
+│   │   ├── desktop-fit.css # one-screen desktop canvas
 │   │   ├── app.css         # workspace shell
+│   │   ├── app-fit.css     # one-screen workspace content
 │   │   └── team.css        # team workspace components
 │   ├── js/
 │   │   ├── icons.js        # inline SVG icon set
 │   │   ├── i18n.js         # language engine and persistence
 │   │   ├── site.js         # header, footer, menus, accordions, reveal
+│   │   ├── desktop-fit.js  # one-screen desktop layout
 │   │   ├── calc.js         # tax, remittance, savings, deadline logic
 │   │   ├── tools.js        # public calculators
-│   │   ├── service-detail.js
-│   │   ├── resources-data.js
-│   │   ├── resources.js
 │   │   ├── faq.js
 │   │   ├── team-store.js   # team demo state and seed data
 │   │   ├── team-core.js    # team shell, modal, toast, pages registry
@@ -234,7 +214,7 @@ The calculators are planning tools. They use simplified assumptions and are **no
 - 1601C and 0619E: 10th of the following month
 - Dates follow Philippine time. Weekends, holidays, and BIR issuances can move deadlines.
 
-Update `assets/js/calc.js` and `assets/js/resources-data.js` when rules change. Keep effective dates in the UI and README.
+Update `assets/js/calc.js` when rules change. Keep effective dates in the UI and README.
 
 ---
 
@@ -287,7 +267,6 @@ Search for these placeholders and replace them:
 - `TalaPinoy` — keep the brand or rename it consistently across HTML, CSS, and content.
 - Team names, credentials, and photos on `about.html` — currently illustrative placeholders.
 - Testimonials on the home page and `testimonials.html` — currently illustrative.
-- Pricing and package inclusions — current amounts are indicative.
 - Legal pages — review with a qualified lawyer and privacy professional.
 - Tax rules — confirm every rate, threshold, form, and deadline against the latest BIR issuances.
 
@@ -305,22 +284,16 @@ The Financials page can import raw data or a trial balance from `.xlsx`, `.xls`,
 - Files under 1.5 MB are stored as a data URL; larger files keep metadata only.
 - Everything is processed locally. No file is sent to a server.
 
-### Currency preference
+### Workspace base currency
 
-The marketing site now has a currency selector in the header, the mobile menu, and the pricing page. The chosen currency is stored in `localStorage` under `talapinoy_currency` and applied to prices marked with `data-price-php`.
-
-- Conversion uses fixed indicative rates in `assets/js/site.js` (`CURRENCY_RATES`): PHP, USD, EUR, GBP, CAD, AED, SGD, AUD, HKD, and JPY.
-- Prices in `pricing.html`, the services overview, and service detail sidebars are converted. The workspace has its own base currency under **Settings → Preferences**.
-- Replace the fixed rates with a live FX source before using the site for real invoicing. Converted prices are indicative, not a quote.
-- The marketing selector is intentionally display-only. The workspace base currency controls how workpaper, journal, and report amounts are formatted.
-
+The workspace has its own base currency under **Settings → Preferences**. It controls how workpaper, journal, and report amounts are formatted. The old marketing currency selector and price conversion were removed with the services and pricing pages.
 ---
 
 ## Testing checklist
 
 - [ ] Every marketing page loads with no console errors.
 - [ ] Language switch works on marketing pages and in the team workspace.
-- [ ] Currency selector changes pricing, services, and service detail prices, and persists across pages.
+- [ ] Workspace base currency changes amount formatting in the app.
 - [ ] Mobile menu opens and closes at narrow widths.
 - [ ] Header and footer links resolve.
 - [ ] Tax estimator produces the expected comparison for a sample gross income.
