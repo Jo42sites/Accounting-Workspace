@@ -1,0 +1,35 @@
+name: Update navigation copy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update navigation descriptions
+        run: |
+          set -e
+          python3 - <<'PY'
+          p = 'assets/js/site.js'
+          s = open(p).read()
+          s = s.replace('Cross-border professionals, freelancers, business owners, and families.', 'Solo accountants, bookkeeping teams, small firms, and cross-border practices.')
+          s = s.replace('Cross-border professionals, freelancers, business owners, at pamilya.', 'Solo accountants, bookkeeping teams, small firms, at cross-border practices.')
+          s = s.replace('The process, timeline, and what to expect.', 'Set up a client, work the checklist, review, and close.')
+          s = s.replace('Ang process, timeline, at ano ang aasahan.', 'I-set up ang client, gawin ang checklist, i-review, at i-close.')
+          s = s.replace('What clarity can feel like in real life.', 'What a calmer close feels like.')
+          s = s.replace('Pakiramdam ng clarity sa totoong buhay.', 'Pakiramdam ng mas kalmadong close.')
+          open(p, 'w').write(s)
+          PY
+          rm -f .github/workflows/navcopy.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update navigation copy for the workspace site" || exit 0
+          git push
