@@ -2,7 +2,7 @@
   "name": "TalaPinoy — Accounting workspace for a global practice",
   "short_name": "TalaPinoy",
   "description": "A bilingual accounting workspace for accountants, bookkeepers, and small firms worldwide. Clients, tasks, workpapers, documents, review, deadlines, and learning.",
-  "start_url": "./index.html",
+  "start_url": "./app/index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FAF7F2",

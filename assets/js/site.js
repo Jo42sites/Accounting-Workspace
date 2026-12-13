@@ -248,7 +248,7 @@
       '<div class="header-inner container">' +
       '<a class="brand" href="' +
       root +
-      'index.html" aria-label="TalaPinoy — ' +
+      'app/index.html" aria-label="TalaPinoy — ' +
       L("home", "home") +
       '">' +
       '<span class="brand-mark">' +
@@ -259,7 +259,7 @@
       '<nav class="site-nav" aria-label="' +
       L("Primary navigation", "Pangunahing navigation") +
       '">' +
-      navItem(L("Home", "Home"), root + "index.html", "home") +
+      navItem(L("Workspace", "Workspace"), root + "app/index.html", "workspace") +
       dropdown(
         "tools-menu",
         L("Tools", "Mga Tool"),
@@ -307,8 +307,8 @@
       '<div class="m-links">' +
       '<a class="m-link" href="' +
       root +
-      'index.html">' +
-      L("Home", "Home") +
+      'app/index.html">' +
+      L("Workspace", "Workspace") +
       "</a>" +
       mobileGroup(L("Tools", "Mga Tool"), tools) +
       "</div>" +
@@ -330,7 +330,7 @@
       '<div class="footer-brand">' +
       '<a class="brand" href="' +
       root +
-      'index.html"><span class="brand-mark">' +
+      'app/index.html"><span class="brand-mark">' +
       icon("star", 20) +
       '</span><span class="brand-name">Tala<span>Pinoy</span></span></a>' +
       '<p class="footer-tagline">' +

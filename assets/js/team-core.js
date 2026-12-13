@@ -236,6 +236,7 @@
         { page: "review", href: "review.html", icon: "message", en: "Review", tl: "Review" },
         { page: "calendar", href: "calendar.html", icon: "calendar", en: "Calendar", tl: "Calendar" },
         { page: "learn", href: "learn.html", icon: "book", en: "Learn", tl: "Learn" },
+        { page: "tools", href: ROOT + "tools.html", icon: "calculator", en: "Tools", tl: "Tools" },
       ],
     },
     {
@@ -290,13 +291,13 @@
     var meta = META[PAGE] || META.dashboard;
     return (
       '<aside class="app-sidebar" id="app-sidebar">' +
-      '<a class="brand" href="' + ROOT + 'index.html"><span class="brand-mark">' + TEAM.icon("star", 20) + '</span><span class="brand-name">Tala<span>Pinoy</span></span></a>' +
+      '<a class="brand" href="index.html"><span class="brand-mark">' + TEAM.icon("star", 20) + '</span><span class="brand-name">Tala<span>Pinoy</span></span></a>' +
       '<div class="side-team-label">' + TEAM.L("Team workspace", "Team workspace") + "</div>" +
       '<nav class="side-nav" aria-label="' + TEAM.L("Team workspace navigation", "Team workspace navigation") + '">' +
       navHTML() +
       "</nav>" +
       '<div class="side-promo"><strong>' + TEAM.L("Stuck on a workpaper?", "Stuck sa workpaper?") + "</strong><p>" + TEAM.L("Open the learning center for step-by-step help.", "Buksan ang learning center para sa step-by-step na tulong.") + '</p><a class="btn btn-gold" href="learn.html">' + TEAM.L("Learn", "Mag-aral") + "</a></div>" +
-      '<div class="side-user"><span class="side-avatar">' + TEAM.esc(TEAM.initials(st.team.name)) + '</span><div style="min-width:0;"><strong>' + TEAM.esc(st.team.name) + "</strong><small>" + TEAM.esc(st.team.role) + '</small></div><a class="side-exit" href="' + ROOT + 'index.html" aria-label="' + TEAM.L("Back to site", "Bumalik sa site") + '">' + TEAM.icon("logout", 16) + "</a></div>" +
+      '<div class="side-user"><span class="side-avatar">' + TEAM.esc(TEAM.initials(st.team.name)) + '</span><div style="min-width:0;"><strong>' + TEAM.esc(st.team.name) + "</strong><small>" + TEAM.esc(st.team.role) + '</small></div><a class="side-exit" href="' + ROOT + 'tools.html" aria-label="' + TEAM.L("Tools", "Mga Tool") + '">' + TEAM.icon("calculator", 16) + "</a></div>" +
       "</aside>" +
       '<div class="app-main">' +
       '<header class="app-topbar">' +

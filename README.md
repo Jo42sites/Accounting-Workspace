@@ -8,10 +8,10 @@
 >
 > **Repository:** [https://github.com/Jo42sites/Accounting-Workspace](https://github.com/Jo42sites/Accounting-Workspace)
 
-TalaPinoy is a static, no-build web app built in the Philippines for accountants, bookkeepers, and small firms everywhere. It combines an interactive product site with a personal and team workspace for client work, tasks, workpapers, documents, review, deadlines, and learning.
+TalaPinoy is a static, no-build web app built in the Philippines for accountants, bookkeepers, and small firms everywhere. It is workspace-first: the root URL opens the workspace directly, and the free tools are available from the workspace menu. The workspace covers client work, tasks, workpapers, documents, review, deadlines, and learning.
 
 - **Bilingual:** English and Filipino, switchable from every page.
-- **Product-focused and interactive:** the site is built around a live workspace preview, the tools, and the app modules — not an accounting services catalogue. It has no separate company, team, resources, services, or pricing pages.
+- **Workspace-first:** no marketing homepage, company pages, team pages, resources, services, or pricing. The workspace and its tools are the site.
 - **No build step:** plain HTML, CSS, and JavaScript. Push it to GitHub Pages and it works.
 - **Team workspace:** clients, tasks, checklists, workpapers, document requests, review feedback, deadlines, learning modules, company financial statements, raw-data Excel import, and a statement of shareholders' equity.
 - **Global by default, with regional depth:** the workspace is built for accountants anywhere, with a Philippines compliance library today and room for more regions.
@@ -27,13 +27,13 @@ From this folder:
 python3 -m http.server 4173
 ```
 
-Open `http://localhost:4173/`.
+Open `http://localhost:4173/` and it redirects into the workspace.
 
-You can also open `index.html` directly, but a local server is recommended so relative paths and downloads behave consistently.
+You can also open `app/index.html` directly, but a local server is recommended so relative paths and downloads behave consistently.
 
 ### Run the team workspace
 
-Open `app/index.html`. The workspace starts empty:
+Open the root URL or `app/index.html`. The workspace starts empty:
 
 - No clients, tasks, documents, reviews, reconciliations, journal entries, trial balances, or activity.
 - The learning center stays available, with all lesson progress at zero.
@@ -46,12 +46,12 @@ Reset the demo from **Settings → Data & privacy**. The workspace runs entirely
 
 ## What is included
 
-### Product site
+### Public tools and legal
 
 | Page | Purpose |
 | --- | --- |
-| `index.html` | Interactive workspace home: tabbed preview of Dashboard, Clients, Tasks, and Financials, plus direct module links. |
-| `tools.html` | Interactive tools index with a live quick tax check. |
+| `index.html` | Redirects straight to `app/index.html`. There is no marketing homepage. |
+| `tools.html` | Interactive tools index with a live quick tax check, linked from the workspace menu. |
 | `tools/tax-estimator.html` | 8% vs. graduated tax estimator. |
 | `tools/remittance-calculator.html` | Padala fee + FX spread calculator. |
 | `tools/savings-goal.html` | Savings goal planner. |
@@ -80,7 +80,7 @@ Reset the demo from **Settings → Data & privacy**. The workspace runs entirely
 
 ```text
 TalaPinoy/
-├── index.html
+├── index.html             # redirects to app/index.html
 ├── tools.html
 ├── tools/…
 ├── privacy.html
@@ -103,7 +103,7 @@ TalaPinoy/
 │   │   ├── base.css        # design tokens and shared components
 │   │   ├── site.css        # product site
 │   │   ├── desktop-fit.css # one-screen desktop canvas
-│   │   ├── product.css     # interactive home and tools
+│   │   ├── product.css     # interactive tools page
 │   │   ├── app.css         # workspace shell
 │   │   ├── app-fit.css     # one-screen workspace content
 │   │   └── team.css        # team workspace components
@@ -112,7 +112,6 @@ TalaPinoy/
 │   │   ├── i18n.js         # language engine and persistence
 │   │   ├── site.js         # header, footer, menus, accordions, reveal
 │   │   ├── desktop-fit.js  # one-screen desktop layout
-│   │   ├── home-live.js    # tabbed workspace preview
 │   │   ├── quick-tools.js  # quick tax check on the tools page
 │   │   ├── calc.js         # tax, remittance, savings, deadline logic
 │   │   ├── tools.js        # public calculators
@@ -279,7 +278,7 @@ The workspace has its own base currency under **Settings → Preferences**. It c
 
 ## Testing checklist
 
-- [ ] Every product page loads with no console errors.
+- [ ] The root URL opens the workspace, and every remaining page loads with no console errors.
 - [ ] Language switch works on product pages and in the team workspace.
 - [ ] Workspace base currency changes amount formatting in the app.
 - [ ] Mobile menu opens and closes at narrow widths.
@@ -301,7 +300,7 @@ The workspace has its own base currency under **Settings → Preferences**. It c
 - [ ] Add a client, then download the BIR calendar `.ics`.
 - [ ] Complete a learning lesson step and see progress update.
 - [ ] Export the team JSON and reset the demo.
-- [ ] Run a Lighthouse accessibility check on the home page and team dashboard.
+- [ ] Run a Lighthouse accessibility check on the workspace dashboard.
 
 ---
 
