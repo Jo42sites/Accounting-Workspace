@@ -256,20 +256,7 @@
       "</span>" +
       '<span class="brand-name">Tala<span>Pinoy</span></span>' +
       "</a>" +
-      '<nav class="site-nav" aria-label="' +
-      L("Primary navigation", "Pangunahing navigation") +
-      '">' +
-      navItem(L("Workspace", "Workspace"), root + "app/index.html", "workspace") +
-      dropdown(
-        "tools-menu",
-        L("Tools", "Mga Tool"),
-        "tools",
-        tools,
-        root + "tools.html",
-        "All free tools",
-        "Lahat ng libreng tool"
-      ) +
-      "</nav>" +
+
       '<div class="header-actions">' +
       langBtns +
       '<a class="btn btn-sm btn-ghost header-login" href="' +
@@ -277,11 +264,6 @@
       'app/index.html">' +
       L("Open workspace", "Buksan ang workspace") +
       "</a>" +
-      '<button class="mobile-toggle" type="button" data-mobile-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="' +
-      L("Open menu", "Buksan ang menu") +
-      '">' +
-      icon("menu", 20) +
-      "</button>" +
       "</div>" +
       "</div>"
     );

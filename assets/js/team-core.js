@@ -229,6 +229,7 @@
       items: [
         { page: "dashboard", href: "index.html", icon: "grid", en: "Dashboard", tl: "Dashboard" },
         { page: "financials", href: "financials.html", icon: "chart", en: "Financials", tl: "Financials" },
+        { page: "tools", href: ROOT + "tools.html", icon: "calculator", en: "Tools", tl: "Tools" },
         { page: "clients", href: "clients.html", icon: "users", en: "Clients", tl: "Clients" },
         { page: "tasks", href: "tasks.html", icon: "checkCircle", en: "Tasks", tl: "Tasks" },
         { page: "workpapers", href: "workpapers.html", icon: "calculator", en: "Workpapers", tl: "Workpapers" },
@@ -236,7 +237,6 @@
         { page: "review", href: "review.html", icon: "message", en: "Review", tl: "Review" },
         { page: "calendar", href: "calendar.html", icon: "calendar", en: "Calendar", tl: "Calendar" },
         { page: "learn", href: "learn.html", icon: "book", en: "Learn", tl: "Learn" },
-        { page: "tools", href: ROOT + "tools.html", icon: "calculator", en: "Tools", tl: "Tools" },
       ],
     },
     {
